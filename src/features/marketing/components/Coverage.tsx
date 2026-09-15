@@ -1,4 +1,9 @@
-const countries = ["🇨🇩 DR Congo", "🇷🇼 Rwanda", "🇺🇬 Uganda", "🇰🇪 Kenya"];
+const countries = [
+  { code: "CD", name: "DR Congo" },
+  { code: "RW", name: "Rwanda" },
+  { code: "UG", name: "Uganda" },
+  { code: "KE", name: "Kenya" },
+];
 
 export default function Coverage() {
   return (
@@ -59,13 +64,16 @@ export default function Coverage() {
 
           <div className="mt-6 flex flex-wrap gap-2">
             {countries.map((c) => (
-              <span
-                key={c}
-                className="rounded-full border border-outline-variant/40 px-3 py-1 font-label-md text-label-md text-on-surface"
-              >
-                {c}
-              </span>
-            ))}
+                <span
+                    key={c.code}
+                    className="inline-flex items-center gap-2 rounded-full border border-outline-variant/40 px-3 py-1 font-label-md text-label-md text-on-surface"
+                >
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary">
+                    {c.code}
+                    </span>
+                    {c.name}
+                </span>
+                ))}
           </div>
         </div>
       </div>

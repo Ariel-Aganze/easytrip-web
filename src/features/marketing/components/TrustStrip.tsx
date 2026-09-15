@@ -1,8 +1,8 @@
 const countries = [
-  { flag: "🇨🇩", name: "DR Congo" },
-  { flag: "🇷🇼", name: "Rwanda" },
-  { flag: "🇺🇬", name: "Uganda" },
-  { flag: "🇰🇪", name: "Kenya" },
+  { code: "CD", name: "DR Congo" },
+  { code: "RW", name: "Rwanda" },
+  { code: "UG", name: "Uganda" },
+  { code: "KE", name: "Kenya" },
 ];
 
 const highlights = [
@@ -30,13 +30,16 @@ export default function TrustStrip() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {countries.map((c) => (
-              <span
-                key={c.name}
-                className="inline-flex items-center gap-2 rounded-full border border-outline-variant/40 bg-surface-container px-3.5 py-1.5 font-label-md text-label-md text-on-surface"
-              >
-                <span className="text-base">{c.flag}</span> {c.name}
-              </span>
-            ))}
+                <span
+                    key={c.code}
+                    className="inline-flex items-center gap-2 rounded-full border border-outline-variant/40 bg-surface-container px-3 py-1.5 font-label-md text-label-md text-on-surface"
+                >
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary">
+                    {c.code}
+                    </span>
+                    {c.name}
+                </span>
+                ))}
           </div>
         </div>
 

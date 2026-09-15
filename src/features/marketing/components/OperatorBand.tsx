@@ -81,7 +81,7 @@ export default function OperatorBand() {
                   <span className="font-label-sm text-label-sm text-white/60">seats sold</span>
                 </div>
                 <div className="rounded-xl border border-white/5 bg-white/5 p-4">
-                  <span className="block font-headline-md text-headline-md font-bold text-secondary-container">$666</span>
+                  <span className="block font-headline-md text-headline-md font-bold text-secondary-container">$876</span>
                   <span className="font-label-sm text-label-sm text-white/60">net today</span>
                 </div>
                 <div className="rounded-xl border border-white/5 bg-white/5 p-4">
