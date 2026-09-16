@@ -1,13 +1,11 @@
-import Link from "next/link";
+"use client";
 
-const perks = [
-  { title: "Register in minutes", desc: "Add your vehicles and seat layouts, ready to sell." },
-  { title: "Publish trips, set your prices", desc: "Schedule journeys and price them your way." },
-  { title: "Get paid automatically", desc: "Revenue lands on your Mobile Money after every sale — no bank transfer." },
-  { title: "One dashboard", desc: "Track bookings, payouts and passenger manifests in real time." },
-];
+import Link from "next/link";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function OperatorBand() {
+  const { t } = useI18n();
+
   return (
     <section id="operators" className="relative overflow-hidden bg-[#0A0A0B] py-20 text-white md:py-24">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
@@ -16,18 +14,15 @@ export default function OperatorBand() {
           <div className="space-y-6 lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-secondary-container/30 bg-white/10 px-3.5 py-1.5 font-label-sm text-label-sm text-secondary-container">
               <span className="material-symbols-outlined text-[16px]">business</span>
-              For operators
+              {t.operators.eyebrow}
             </span>
             <h2 className="font-headline-lg text-headline-lg tracking-tight text-white">
-              Turn your vehicles into a business that runs itself
+              {t.operators.title}
             </h2>
-            <p className="max-w-lg font-body-lg text-body-lg text-white/70">
-              Whether you run one Toyota Noah or a fleet of coaches, list your trips, fill your seats
-              and get paid automatically.
-            </p>
+            <p className="max-w-lg font-body-lg text-body-lg text-white/70">{t.operators.subtitle}</p>
 
             <ul className="space-y-4 pt-2">
-              {perks.map((p) => (
+              {t.operators.perks.map((p) => (
                 <li key={p.title} className="flex items-start gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-white">
                     <span className="material-symbols-outlined text-[16px]">check</span>
@@ -45,13 +40,13 @@ export default function OperatorBand() {
                 href="/signup"
                 className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 font-title-lg text-[16px] text-on-primary shadow-lg transition-colors hover:bg-primary-container"
               >
-                Become an operator
+                {t.operators.ctaPrimary}
               </Link>
               <Link
                 href="/how-it-works"
                 className="inline-flex items-center justify-center rounded-full bg-white/10 px-6 py-3.5 font-title-lg text-[16px] text-white transition-colors hover:bg-white/20"
               >
-                See how it works
+                {t.operators.ctaSecondary}
               </Link>
             </div>
           </div>
@@ -65,28 +60,36 @@ export default function OperatorBand() {
                     <span className="material-symbols-outlined">monitoring</span>
                   </div>
                   <div>
-                    <h3 className="font-title-lg text-title-lg text-white">Operator dashboard</h3>
-                    <p className="font-body-sm text-body-sm text-white/50">Goma ↔ Kigali · sample</p>
+                    <h3 className="font-title-lg text-title-lg text-white">{t.operators.dash.title}</h3>
+                    <p className="font-body-sm text-body-sm text-white/50">{t.operators.dash.sample}</p>
                   </div>
                 </div>
                 <span className="flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/20 px-3 py-1 font-label-sm text-label-sm text-primary-fixed">
                   <span className="h-2 w-2 rounded-full bg-primary-fixed" />
-                  Preview
+                  {t.operators.dash.preview}
                 </span>
               </div>
 
               <div className="my-6 grid grid-cols-3 gap-4 text-center">
                 <div className="rounded-xl border border-white/5 bg-white/5 p-4">
                   <span className="block font-headline-md text-headline-md font-bold text-white">37/49</span>
-                  <span className="font-label-sm text-label-sm text-white/60">seats sold</span>
+                  <span className="font-label-sm text-label-sm text-white/60">
+                    {t.operators.dash.seatsSold}
+                  </span>
                 </div>
                 <div className="rounded-xl border border-white/5 bg-white/5 p-4">
-                  <span className="block font-headline-md text-headline-md font-bold text-secondary-container">$876</span>
-                  <span className="font-label-sm text-label-sm text-white/60">net today</span>
+                  <span className="block font-headline-md text-headline-md font-bold text-secondary-container">
+                    $666
+                  </span>
+                  <span className="font-label-sm text-label-sm text-white/60">
+                    {t.operators.dash.netToday}
+                  </span>
                 </div>
                 <div className="rounded-xl border border-white/5 bg-white/5 p-4">
                   <span className="block font-headline-md text-headline-md font-bold text-white">4.7★</span>
-                  <span className="font-label-sm text-label-sm text-white/60">rating</span>
+                  <span className="font-label-sm text-label-sm text-white/60">
+                    {t.operators.dash.rating}
+                  </span>
                 </div>
               </div>
 
@@ -114,8 +117,12 @@ export default function OperatorBand() {
                     $
                   </span>
                   <div>
-                    <div className="font-label-md text-label-md text-white">Payout sent</div>
-                    <div className="font-body-sm text-body-sm text-white/60">Booking BK-000182 · to M-Pesa</div>
+                    <div className="font-label-md text-label-md text-white">
+                      {t.operators.dash.payoutSent}
+                    </div>
+                    <div className="font-body-sm text-body-sm text-white/60">
+                      {t.operators.dash.payoutDetail}
+                    </div>
                   </div>
                 </div>
                 <span className="font-title-lg text-[16px] font-bold text-primary-fixed">+ $18.00</span>

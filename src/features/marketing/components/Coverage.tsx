@@ -1,24 +1,24 @@
-const countries = [
-  { code: "CD", name: "DR Congo" },
-  { code: "RW", name: "Rwanda" },
-  { code: "UG", name: "Uganda" },
-  { code: "KE", name: "Kenya" },
-];
+"use client";
+
+import { useI18n } from "@/i18n/I18nProvider";
+
+// City names on the map are proper nouns — they stay the same in both languages.
+const countryCodes = ["CD", "RW", "UG", "KE"] as const;
 
 export default function Coverage() {
+  const { t } = useI18n();
+
   return (
     <section className="bg-surface py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <div className="max-w-2xl space-y-3">
           <span className="inline-block rounded-full border border-primary/20 bg-primary-fixed/40 px-3.5 py-1.5 font-label-sm text-label-sm text-on-primary-fixed-variant">
-            Coverage
+            {t.coverage.eyebrow}
           </span>
           <h2 className="font-headline-lg text-headline-lg tracking-tight text-on-surface">
-            A growing network across the region
+            {t.coverage.title}
           </h2>
-          <p className="font-body-lg text-body-lg text-on-surface-variant">
-            Starting in Central &amp; East Africa and expanding, city by city.
-          </p>
+          <p className="font-body-lg text-body-lg text-on-surface-variant">{t.coverage.subtitle}</p>
         </div>
 
         <div className="mt-10 rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-6 shadow-sm sm:p-10">
@@ -26,7 +26,7 @@ export default function Coverage() {
             viewBox="0 0 900 380"
             className="h-auto w-full"
             role="img"
-            aria-label="Route network connecting Kinshasa, Bukavu, Goma, Kigali, Kampala and Nairobi"
+            aria-label={t.coverage.mapAria}
           >
             <g fill="none" stroke="#006950" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 8">
               <path d="M120 250 C 260 220, 300 180, 430 200" />
@@ -63,17 +63,17 @@ export default function Coverage() {
           </svg>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {countries.map((c) => (
-                <span
-                    key={c.code}
-                    className="inline-flex items-center gap-2 rounded-full border border-outline-variant/40 px-3 py-1 font-label-md text-label-md text-on-surface"
-                >
-                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary">
-                    {c.code}
-                    </span>
-                    {c.name}
+            {countryCodes.map((code) => (
+              <span
+                key={code}
+                className="inline-flex items-center gap-2 rounded-full border border-outline-variant/40 px-3 py-1 font-label-md text-label-md text-on-surface"
+              >
+                <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary">
+                  {code}
                 </span>
-                ))}
+                {t.coverage.countries[code]}
+              </span>
+            ))}
           </div>
         </div>
       </div>
