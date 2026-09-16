@@ -4,18 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Locale } from "@/i18n/dictionaries";
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const { locale, setLocale, t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lang, setLang] = useState<"EN" | "FR">("EN");
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20">
+    <header className="sticky top-0 z-50 w-full border-b border-outline-variant/30 bg-surface/90 shadow-sm backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2 group" aria-label="EASYTRIP home">
-          <span className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm transition-transform group-hover:scale-105">
+        <Link href="/" className="group flex items-center gap-2" aria-label="EASYTRIP home">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary shadow-sm transition-transform group-hover:scale-105">
             <span className="material-symbols-outlined text-title-lg">directions_bus</span>
           </span>
           <span className="flex items-center">
@@ -27,7 +29,7 @@ export default function SiteHeader() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-8 md:flex">
           {siteConfig.nav.map((item) => {
             const active = item.href !== "/#operators" && pathname === item.href;
             return (
@@ -38,7 +40,7 @@ export default function SiteHeader() {
                   active ? "text-primary" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
-                {item.label}
+                {t.nav[item.key]}
               </Link>
             );
           })}
@@ -46,15 +48,15 @@ export default function SiteHeader() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center overflow-hidden rounded-full border border-outline-variant/60">
-            {(["EN", "FR"] as const).map((l) => (
+          <div className="hidden items-center overflow-hidden rounded-full border border-outline-variant/60 sm:flex">
+            {(["en", "fr"] as Locale[]).map((l) => (
               <button
                 key={l}
                 type="button"
-                onClick={() => setLang(l)}
-                aria-pressed={lang === l}
-                className={`px-2.5 py-1.5 font-label-sm text-label-sm transition-colors ${
-                  lang === l ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
+                onClick={() => setLocale(l)}
+                aria-pressed={locale === l}
+                className={`px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors ${
+                  locale === l ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
                 {l}
@@ -64,15 +66,15 @@ export default function SiteHeader() {
 
           <Link
             href="/login"
-            className="hidden sm:inline-flex px-3 py-2 font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary"
+            className="hidden px-3 py-2 font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary sm:inline-flex"
           >
-            Log in
+            {t.nav.login}
           </Link>
           <Link
             href="/signup"
             className="inline-flex items-center rounded-full bg-primary px-6 py-2.5 font-label-lg text-label-lg text-on-primary shadow-sm transition-colors hover:bg-primary-container"
           >
-            Sign up
+            {t.nav.signup}
           </Link>
 
           <button
@@ -80,7 +82,7 @@ export default function SiteHeader() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="md:hidden grid h-10 w-10 place-items-center rounded-full border border-outline-variant/60 text-on-surface"
+            className="grid h-10 w-10 place-items-center rounded-full border border-outline-variant/60 text-on-surface md:hidden"
           >
             <span className="material-symbols-outlined">{menuOpen ? "close" : "menu"}</span>
           </button>
@@ -89,7 +91,7 @@ export default function SiteHeader() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-outline-variant/30 bg-surface px-6 py-4 space-y-1">
+        <div className="space-y-1 border-t border-outline-variant/30 bg-surface px-6 py-4 md:hidden">
           {siteConfig.nav.map((item) => (
             <Link
               key={item.href}
@@ -97,7 +99,7 @@ export default function SiteHeader() {
               onClick={() => setMenuOpen(false)}
               className="block py-2 font-label-lg text-label-lg text-on-surface-variant hover:text-primary"
             >
-              {item.label}
+              {t.nav[item.key]}
             </Link>
           ))}
           <Link
@@ -105,8 +107,23 @@ export default function SiteHeader() {
             onClick={() => setMenuOpen(false)}
             className="block py-2 font-label-lg text-label-lg text-on-surface"
           >
-            Log in
+            {t.nav.login}
           </Link>
+          <div className="flex items-center gap-2 pt-2">
+            {(["en", "fr"] as Locale[]).map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => setLocale(l)}
+                aria-pressed={locale === l}
+                className={`rounded-full px-3 py-1.5 font-label-sm text-label-sm uppercase ${
+                  locale === l ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface-variant"
+                }`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </header>

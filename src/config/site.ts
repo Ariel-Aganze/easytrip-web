@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "EASYTRIP",
   nav: [
-    { label: "How it works", href: "/how-it-works" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "For operators", href: "/#operators" },
+    { key: "howItWorks", href: "/how-it-works" },
+    { key: "pricing", href: "/pricing" },
+    { key: "forOperators", href: "/#operators" },
   ],
 } as const;
