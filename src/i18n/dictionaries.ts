@@ -1,3 +1,14 @@
+/* ------------------------------------------------------------------ *
+ * Rich-text helpers for the simple prose pages (about, terms, etc.)  *
+ * A paragraph is an array of "runs": a plain string, a link, or bold. *
+ * ------------------------------------------------------------------ */
+type Run = string | { href: string; label: string } | { b: string };
+type ArticleNode = { h: string } | { p: Run[] };
+export type Article = { title: string; intro: string; body: ArticleNode[] };
+
+// Forces each article to the `Article` type (so EN and FR share one shape).
+const article = (a: Article): Article => a;
+
 const en = {
   nav: {
     howItWorks: "How it works",
@@ -157,6 +168,242 @@ const en = {
     searchTrips: "Search trips",
     becomeOperator: "Become an operator",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions, answered",
+    items: [
+      {
+        q: "How do I pay for a trip?",
+        a: "With Mobile Money — M-Pesa, Airtel Money, MTN MoMo or Orange Money, depending on your country. No cash at the counter and no card needed.",
+      },
+      {
+        q: "Is my seat guaranteed once I pay?",
+        a: "Yes. Your seat is held while you check out and confirmed the moment your payment succeeds. If payment isn't completed in time, the hold is released.",
+      },
+      {
+        q: "Can I cancel and get a refund?",
+        a: "Yes, according to the operator's cancellation policy. How much you get back depends on how far ahead of departure you cancel — you'll see the amount before you confirm.",
+      },
+      {
+        q: "How do I board?",
+        a: "Open your QR e-ticket in the app and show it at the gate. The operator scans it once to check you in — it can't be reused.",
+      },
+      {
+        q: "I run a transport business — how do I join?",
+        a: "Create an operator account, upload your documents to get verified, then add your vehicles and publish trips. Revenue is paid to your Mobile Money automatically.",
+      },
+      {
+        q: "Which countries are supported?",
+        a: "We're live in the DRC, Rwanda, Uganda and Kenya, and expanding to more of the region.",
+      },
+    ],
+  },
+  howPage: {
+    title: "How EASYTRIP works",
+    subtitle:
+      "One platform for two sides of the journey — travellers getting where they need to go, and operators filling their seats.",
+    travellersEyebrow: "For travellers",
+    travellersTitle: "From search to seat",
+    operatorsEyebrow: "For operators",
+    operatorsTitle: "From sign-up to payout",
+    travellerSteps: [
+      { title: "Search your route", desc: "Enter where you're leaving from, where you're going, the date and how many of you." },
+      { title: "Compare options", desc: "Sort by price, duration or rating and filter by vehicle type to find the trip that fits." },
+      { title: "Choose your seat", desc: "See the live seat map and pick your spot — it's held for you while you pay." },
+      { title: "Pay with Mobile Money", desc: "Confirm on your phone with M-Pesa, Airtel, MTN or Orange Money." },
+      { title: "Get your QR ticket", desc: "Your e-ticket arrives instantly and works offline." },
+      { title: "Board", desc: "Show the QR at the gate — one scan and you're checked in." },
+    ],
+    operatorSteps: [
+      { title: "Create your account", desc: "Sign up as a company or an individual operator." },
+      { title: "Get verified", desc: "Upload your identification and documents; our team reviews and approves you." },
+      { title: "Add vehicles & seats", desc: "Register your vehicles and lay out their seat maps in minutes." },
+      { title: "Publish trips", desc: "Create routes, schedule trips and set your own prices." },
+      { title: "Receive bookings", desc: "Track bookings and passenger manifests from your dashboard." },
+      { title: "Get paid", desc: "Revenue lands on your Mobile Money automatically after every sale." },
+    ],
+  },
+  pricing: {
+    eyebrow: "Pricing",
+    title: "You keep more. One clear commission.",
+    subtitle:
+      "No listing fees, no monthly subscription. EASYTRIP takes a small percentage only when you sell a seat — the rest is yours, paid out automatically.",
+    splitTitle: "How the split works",
+    splitP1:
+      "The traveller pays the ticket price you set. When the sale is confirmed, EASYTRIP keeps its commission and the rest is sent to your Mobile Money — instantly and transparently. You always know exactly what you'll receive before you publish a trip.",
+    splitP2: "Rates may vary by country and route. No hidden fees, ever.",
+    cardTicket: "A $20 ticket",
+    cardCommission: "10% commission",
+    cardToOperator: "to the operator",
+    cardPlatform: "platform commission",
+    includedTitle: "What's included",
+    included: [
+      { title: "No listing fees", desc: "Publish as many trips and vehicles as you like — free." },
+      { title: "No subscription", desc: "No monthly charge. You only pay when you make a sale." },
+      { title: "Automatic payouts", desc: "Your share lands on your Mobile Money after every confirmed booking." },
+      { title: "Dashboard included", desc: "Bookings, revenue, payouts and manifests, at no extra cost." },
+    ],
+    faqTitle: "Pricing questions",
+    faqs: [
+      { q: "What does it cost to list my trips?", a: "Nothing. There are no listing fees and no subscription — you can register your vehicles and publish trips for free." },
+      { q: "When do you take a commission?", a: "Only when a seat actually sells. The commission is deducted from the ticket price automatically — never billed separately." },
+      { q: "How much is the commission?", a: "10% by default. It can be adjusted by country, route or operator as we agree commercial terms with you." },
+      { q: "How and when do I get paid?", a: "Automatically to your registered Mobile Money account after each confirmed sale — no bank transfer, no waiting for a manual payout." },
+      { q: "What happens with refunds?", a: "If a trip is cancelled, or a passenger cancels within the policy, the refund is handled automatically and the commission is adjusted accordingly." },
+    ],
+  },
+  contactPage: {
+    eyebrow: "Contact & operator sign-up",
+    title: "Let's get you moving",
+    subtitle:
+      "Whether you're a transport operator ready to list your trips or a traveller with a question, we'd love to hear from you.",
+    emailLabel: "Email",
+    emailValue: "hello@easytrip.africa",
+    basedLabel: "Based in",
+    basedValue: "Goma · Kigali · Nairobi · Kampala",
+    responseLabel: "Response time",
+    responseValue: "We usually reply within a business day",
+  },
+  contactForm: {
+    iAmA: "I am a",
+    company: "Company",
+    individual: "Individual",
+    companyName: "Company name",
+    fullName: "Full name",
+    companyPlaceholder: "ABC Transport Ltd",
+    namePlaceholder: "Your name",
+    country: "Country",
+    selectCountry: "Select your country",
+    countries: { CD: "DR Congo", RW: "Rwanda", UG: "Uganda", KE: "Kenya" },
+    phone: "Phone",
+    email: "Email",
+    optional: "(optional)",
+    emailPlaceholder: "you@example.com",
+    message: "Message",
+    messagePlaceholder: "Tell us about your vehicles and the routes you run…",
+    send: "Send message",
+    sentTitle: "Message sent",
+    sentBody: "Thanks — our team will get back to you shortly.",
+    sendAnother: "Send another message",
+  },
+  about: article({
+    title: "About EASYTRIP",
+    intro: "We're building the digital infrastructure for regional mobility in Central and East Africa.",
+    body: [
+      {
+        p: [
+          "EASYTRIP connects travellers and transport operators on one platform — so a traveller can search, compare, book and pay for a trip without contacting each company, and an operator can fill seats and get paid automatically.",
+        ],
+      },
+      { h: "Our mission" },
+      {
+        p: [
+          "Make intercity and cross-border travel across the DRC, Rwanda, Uganda and Kenya simple, transparent and trustworthy — starting with scheduled bus, minibus and taxi trips, and growing into a full mobility marketplace.",
+        ],
+      },
+      { h: "Get in touch" },
+      { p: ["Questions or partnership ideas? ", { href: "/contact", label: "Contact us" }, "."] },
+    ],
+  }),
+  careers: article({
+    title: "Careers",
+    intro: "Help us connect a region. We're a small team building for millions of travellers.",
+    body: [
+      {
+        p: [
+          "We don't have open roles listed yet, but we're always glad to meet people who care about mobility, payments and great products in Africa.",
+        ],
+      },
+      {
+        p: [
+          "Introduce yourself at ",
+          { href: "/contact", label: "our contact page" },
+          " — tell us what you'd love to work on.",
+        ],
+      },
+    ],
+  }),
+  help: article({
+    title: "Help centre",
+    intro: "Answers to common questions — and how to reach us if you need more.",
+    body: [
+      {
+        p: [
+          "New to EASYTRIP? Start with ",
+          { href: "/how-it-works", label: "How it works" },
+          " to see the full journey from search to boarding.",
+        ],
+      },
+      { h: "Common questions" },
+      {
+        p: [
+          "Payments, seat holds, refunds and boarding are covered in the FAQ on the ",
+          { href: "/how-it-works", label: "How it works" },
+          " page.",
+        ],
+      },
+      { h: "Still need help?" },
+      {
+        p: [
+          "Reach our team from the ",
+          { href: "/contact", label: "contact page" },
+          " — we usually reply within a business day.",
+        ],
+      },
+    ],
+  }),
+  terms: article({
+    title: "Terms of service",
+    intro: "Placeholder — pending legal review before launch.",
+    body: [
+      {
+        p: [
+          { b: "Note:" },
+          " this is placeholder text and not the final terms. The binding Terms of Service will be published here before EASYTRIP goes live.",
+        ],
+      },
+      { h: "Using EASYTRIP" },
+      {
+        p: [
+          "EASYTRIP is a platform that connects travellers with independent transport operators. Trips are operated by those operators; EASYTRIP facilitates search, booking, payment and ticketing.",
+        ],
+      },
+      { h: "Payments & refunds" },
+      {
+        p: [
+          "Payments are processed via Mobile Money. Refunds follow each operator's cancellation policy, shown before you confirm a booking.",
+        ],
+      },
+      { h: "Contact" },
+      { p: ["Questions about these terms? ", { href: "/contact", label: "Contact us" }, "."] },
+    ],
+  }),
+  privacy: article({
+    title: "Privacy policy",
+    intro: "Placeholder — pending legal review before launch.",
+    body: [
+      {
+        p: [
+          { b: "Note:" },
+          " this is placeholder text and not the final policy. The binding Privacy Policy will be published here before EASYTRIP goes live.",
+        ],
+      },
+      { h: "What we collect" },
+      {
+        p: [
+          "To book a trip we collect the details needed to create your account and ticket — such as your name and phone number — and process your payment through a Mobile Money provider.",
+        ],
+      },
+      { h: "How we use it" },
+      {
+        p: [
+          "Your information is used to provide the service: booking trips, issuing tickets, sending trip notifications, and supporting refunds.",
+        ],
+      },
+      { h: "Contact" },
+      { p: ["Questions about your data? ", { href: "/contact", label: "Contact us" }, "."] },
+    ],
+  }),
   footer: {
     tagline:
       "The regional platform to search, book and pay for transport across Central & East Africa — pay by Mobile Money, board with a QR ticket.",
@@ -337,6 +584,242 @@ const fr: typeof en = {
     searchTrips: "Rechercher des trajets",
     becomeOperator: "Devenir transporteur",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Vos questions, nos réponses",
+    items: [
+      {
+        q: "Comment payer un trajet ?",
+        a: "Par Mobile Money — M-Pesa, Airtel Money, MTN MoMo ou Orange Money, selon votre pays. Pas d'espèces au guichet, pas de carte nécessaire.",
+      },
+      {
+        q: "Mon siège est-il garanti une fois payé ?",
+        a: "Oui. Votre siège est réservé pendant le paiement et confirmé dès que celui-ci aboutit. Si le paiement n'est pas finalisé à temps, la réservation est libérée.",
+      },
+      {
+        q: "Puis-je annuler et être remboursé ?",
+        a: "Oui, selon la politique d'annulation du transporteur. Le montant remboursé dépend du délai avant le départ — vous le voyez avant de confirmer.",
+      },
+      {
+        q: "Comment embarquer ?",
+        a: "Ouvrez votre billet QR dans l'application et présentez-le à l'embarquement. Le transporteur le scanne une fois pour vous enregistrer — il ne peut pas être réutilisé.",
+      },
+      {
+        q: "Je gère une entreprise de transport — comment m'inscrire ?",
+        a: "Créez un compte transporteur, téléchargez vos documents pour être vérifié, puis ajoutez vos véhicules et publiez des trajets. Les revenus sont versés automatiquement sur votre Mobile Money.",
+      },
+      {
+        q: "Quels pays sont couverts ?",
+        a: "Nous sommes présents en RDC, au Rwanda, en Ouganda et au Kenya, et nous nous étendons à d'autres pays de la région.",
+      },
+    ],
+  },
+  howPage: {
+    title: "Comment fonctionne EASYTRIP",
+    subtitle:
+      "Une seule plateforme pour les deux côtés du voyage — les voyageurs qui arrivent à destination, et les transporteurs qui remplissent leurs sièges.",
+    travellersEyebrow: "Pour les voyageurs",
+    travellersTitle: "De la recherche au siège",
+    operatorsEyebrow: "Pour les transporteurs",
+    operatorsTitle: "De l'inscription au versement",
+    travellerSteps: [
+      { title: "Recherchez votre trajet", desc: "Indiquez votre point de départ, votre destination, la date et le nombre de voyageurs." },
+      { title: "Comparez les options", desc: "Triez par prix, durée ou note et filtrez par type de véhicule pour trouver le trajet qui vous convient." },
+      { title: "Choisissez votre siège", desc: "Consultez le plan des sièges en direct et choisissez le vôtre — il est réservé pendant le paiement." },
+      { title: "Payez par Mobile Money", desc: "Confirmez sur votre téléphone avec M-Pesa, Airtel, MTN ou Orange Money." },
+      { title: "Recevez votre billet QR", desc: "Votre billet arrive instantanément et fonctionne hors ligne." },
+      { title: "Embarquez", desc: "Présentez le QR à l'embarquement — un scan et vous êtes enregistré." },
+    ],
+    operatorSteps: [
+      { title: "Créez votre compte", desc: "Inscrivez-vous en tant qu'entreprise ou transporteur individuel." },
+      { title: "Faites-vous vérifier", desc: "Téléchargez votre pièce d'identité et vos documents ; notre équipe les examine et vous approuve." },
+      { title: "Ajoutez véhicules et sièges", desc: "Enregistrez vos véhicules et créez leurs plans de sièges en quelques minutes." },
+      { title: "Publiez des trajets", desc: "Créez des itinéraires, planifiez des trajets et fixez vos propres prix." },
+      { title: "Recevez des réservations", desc: "Suivez les réservations et les listes de passagers depuis votre tableau de bord." },
+      { title: "Soyez payé", desc: "Les revenus arrivent automatiquement sur votre Mobile Money après chaque vente." },
+    ],
+  },
+  pricing: {
+    eyebrow: "Tarifs",
+    title: "Vous gardez plus. Une seule commission claire.",
+    subtitle:
+      "Aucuns frais de publication, aucun abonnement mensuel. EASYTRIP prélève un petit pourcentage uniquement lorsque vous vendez un siège — le reste vous revient, versé automatiquement.",
+    splitTitle: "Comment se fait le partage",
+    splitP1:
+      "Le voyageur paie le prix du billet que vous fixez. Une fois la vente confirmée, EASYTRIP conserve sa commission et le reste est envoyé sur votre Mobile Money — instantanément et en toute transparence. Vous savez toujours exactement ce que vous recevrez avant de publier un trajet.",
+    splitP2: "Les taux peuvent varier selon le pays et le trajet. Aucun frais caché, jamais.",
+    cardTicket: "Un billet de 20 $",
+    cardCommission: "10 % de commission",
+    cardToOperator: "au transporteur",
+    cardPlatform: "commission plateforme",
+    includedTitle: "Ce qui est inclus",
+    included: [
+      { title: "Aucuns frais de publication", desc: "Publiez autant de trajets et de véhicules que vous voulez — gratuitement." },
+      { title: "Aucun abonnement", desc: "Aucun frais mensuel. Vous ne payez que lorsque vous réalisez une vente." },
+      { title: "Versements automatiques", desc: "Votre part arrive sur votre Mobile Money après chaque réservation confirmée." },
+      { title: "Tableau de bord inclus", desc: "Réservations, revenus, versements et listes de passagers, sans frais supplémentaires." },
+    ],
+    faqTitle: "Questions sur les tarifs",
+    faqs: [
+      { q: "Combien coûte la publication de mes trajets ?", a: "Rien. Aucuns frais de publication et aucun abonnement — vous pouvez enregistrer vos véhicules et publier des trajets gratuitement." },
+      { q: "Quand prenez-vous une commission ?", a: "Uniquement lorsqu'un siège est réellement vendu. La commission est déduite automatiquement du prix du billet — jamais facturée séparément." },
+      { q: "Quel est le montant de la commission ?", a: "10 % par défaut. Elle peut être ajustée selon le pays, le trajet ou le transporteur, selon les conditions commerciales convenues avec vous." },
+      { q: "Comment et quand suis-je payé ?", a: "Automatiquement sur votre compte Mobile Money enregistré après chaque vente confirmée — sans virement bancaire ni attente d'un versement manuel." },
+      { q: "Que se passe-t-il en cas de remboursement ?", a: "Si un trajet est annulé, ou si un passager annule dans les délais de la politique, le remboursement est traité automatiquement et la commission est ajustée en conséquence." },
+    ],
+  },
+  contactPage: {
+    eyebrow: "Contact & inscription transporteur",
+    title: "Mettons-vous en route",
+    subtitle:
+      "Que vous soyez un transporteur prêt à publier vos trajets ou un voyageur avec une question, nous serions ravis de vous lire.",
+    emailLabel: "E-mail",
+    emailValue: "hello@easytrip.africa",
+    basedLabel: "Basés à",
+    basedValue: "Goma · Kigali · Nairobi · Kampala",
+    responseLabel: "Délai de réponse",
+    responseValue: "Nous répondons généralement sous un jour ouvrable",
+  },
+  contactForm: {
+    iAmA: "Je suis",
+    company: "Une entreprise",
+    individual: "Un particulier",
+    companyName: "Nom de l'entreprise",
+    fullName: "Nom complet",
+    companyPlaceholder: "ABC Transport SARL",
+    namePlaceholder: "Votre nom",
+    country: "Pays",
+    selectCountry: "Sélectionnez votre pays",
+    countries: { CD: "RD Congo", RW: "Rwanda", UG: "Ouganda", KE: "Kenya" },
+    phone: "Téléphone",
+    email: "E-mail",
+    optional: "(facultatif)",
+    emailPlaceholder: "vous@exemple.com",
+    message: "Message",
+    messagePlaceholder: "Parlez-nous de vos véhicules et des trajets que vous exploitez…",
+    send: "Envoyer le message",
+    sentTitle: "Message envoyé",
+    sentBody: "Merci — notre équipe vous répondra très bientôt.",
+    sendAnother: "Envoyer un autre message",
+  },
+  about: article({
+    title: "À propos d'EASYTRIP",
+    intro: "Nous bâtissons l'infrastructure numérique de la mobilité régionale en Afrique centrale et de l'Est.",
+    body: [
+      {
+        p: [
+          "EASYTRIP relie voyageurs et transporteurs sur une seule plateforme — un voyageur peut rechercher, comparer, réserver et payer un trajet sans contacter chaque compagnie, et un transporteur peut remplir ses sièges et être payé automatiquement.",
+        ],
+      },
+      { h: "Notre mission" },
+      {
+        p: [
+          "Rendre les voyages interurbains et transfrontaliers en RDC, au Rwanda, en Ouganda et au Kenya simples, transparents et fiables — en commençant par les trajets programmés en bus, minibus et taxi, et en évoluant vers une véritable place de marché de la mobilité.",
+        ],
+      },
+      { h: "Nous contacter" },
+      { p: ["Des questions ou des idées de partenariat ? ", { href: "/contact", label: "Contactez-nous" }, "."] },
+    ],
+  }),
+  careers: article({
+    title: "Carrières",
+    intro: "Aidez-nous à relier une région. Nous sommes une petite équipe qui bâtit pour des millions de voyageurs.",
+    body: [
+      {
+        p: [
+          "Nous n'avons pas encore de postes ouverts, mais nous sommes toujours ravis de rencontrer des personnes passionnées par la mobilité, les paiements et les bons produits en Afrique.",
+        ],
+      },
+      {
+        p: [
+          "Présentez-vous sur ",
+          { href: "/contact", label: "notre page de contact" },
+          " — dites-nous ce sur quoi vous aimeriez travailler.",
+        ],
+      },
+    ],
+  }),
+  help: article({
+    title: "Centre d'aide",
+    intro: "Des réponses aux questions fréquentes — et comment nous joindre si besoin.",
+    body: [
+      {
+        p: [
+          "Nouveau sur EASYTRIP ? Commencez par ",
+          { href: "/how-it-works", label: "Comment ça marche" },
+          " pour découvrir tout le parcours, de la recherche à l'embarquement.",
+        ],
+      },
+      { h: "Questions fréquentes" },
+      {
+        p: [
+          "Les paiements, la réservation des sièges, les remboursements et l'embarquement sont traités dans la FAQ de la page ",
+          { href: "/how-it-works", label: "Comment ça marche" },
+          ".",
+        ],
+      },
+      { h: "Besoin d'aide supplémentaire ?" },
+      {
+        p: [
+          "Contactez notre équipe depuis la ",
+          { href: "/contact", label: "page de contact" },
+          " — nous répondons généralement sous un jour ouvrable.",
+        ],
+      },
+    ],
+  }),
+  terms: article({
+    title: "Conditions d'utilisation",
+    intro: "Provisoire — en attente de révision juridique avant le lancement.",
+    body: [
+      {
+        p: [
+          { b: "Note :" },
+          " ce texte est provisoire et ne constitue pas les conditions définitives. Les Conditions d'utilisation contraignantes seront publiées ici avant le lancement d'EASYTRIP.",
+        ],
+      },
+      { h: "Utiliser EASYTRIP" },
+      {
+        p: [
+          "EASYTRIP est une plateforme qui relie les voyageurs à des transporteurs indépendants. Les trajets sont exploités par ces transporteurs ; EASYTRIP facilite la recherche, la réservation, le paiement et la billetterie.",
+        ],
+      },
+      { h: "Paiements & remboursements" },
+      {
+        p: [
+          "Les paiements sont traités via Mobile Money. Les remboursements suivent la politique d'annulation de chaque transporteur, affichée avant la confirmation d'une réservation.",
+        ],
+      },
+      { h: "Contact" },
+      { p: ["Des questions sur ces conditions ? ", { href: "/contact", label: "Contactez-nous" }, "."] },
+    ],
+  }),
+  privacy: article({
+    title: "Politique de confidentialité",
+    intro: "Provisoire — en attente de révision juridique avant le lancement.",
+    body: [
+      {
+        p: [
+          { b: "Note :" },
+          " ce texte est provisoire et ne constitue pas la politique définitive. La Politique de confidentialité contraignante sera publiée ici avant le lancement d'EASYTRIP.",
+        ],
+      },
+      { h: "Ce que nous collectons" },
+      {
+        p: [
+          "Pour réserver un trajet, nous collectons les informations nécessaires à la création de votre compte et de votre billet — comme votre nom et votre numéro de téléphone — et traitons votre paiement via un fournisseur Mobile Money.",
+        ],
+      },
+      { h: "Comment nous l'utilisons" },
+      {
+        p: [
+          "Vos informations servent à fournir le service : réserver des trajets, émettre des billets, envoyer des notifications de voyage et gérer les remboursements.",
+        ],
+      },
+      { h: "Contact" },
+      { p: ["Des questions sur vos données ? ", { href: "/contact", label: "Contactez-nous" }, "."] },
+    ],
+  }),
   footer: {
     tagline:
       "La plateforme régionale pour rechercher, réserver et payer le transport en Afrique centrale et de l'Est — payez par Mobile Money, embarquez avec un billet QR.",
