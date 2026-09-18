@@ -10,7 +10,7 @@ import type { Country, Currency } from "@/features/geo/types";
 import OperatorStatusCard from "@/features/operator/components/OperatorStatusCard";
 import OperatorProfileForm from "@/features/operator/components/OperatorProfileForm";
 import PayoutAccounts from "@/features/operator/components/PayoutAccounts";
-
+import OperatorDocuments from "@/features/operator/components/OperatorDocuments";
 type Load = "loading" | "ready" | "error";
 
 export default function OperatorSettingsPage() {
@@ -97,6 +97,7 @@ export default function OperatorSettingsPage() {
         {operator && <OperatorStatusCard operator={operator} onUpdated={setOperator} />}
         <OperatorProfileForm operator={operator} countries={countries} onSaved={setOperator} />
         {operator && <PayoutAccounts currencies={currencies} />}
+        {operator && <OperatorDocuments />}
       </div>
     </div>
   );

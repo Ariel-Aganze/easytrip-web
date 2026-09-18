@@ -1,4 +1,4 @@
-// Operator profile + payout account contract (see apps/operators).
+// Operator profile + payout account + document contract (see apps/operators).
 
 export type OperatorType = "COMPANY" | "INDIVIDUAL";
 export type OperatorStatus = "DRAFT" | "PENDING" | "APPROVED" | "REJECTED";
@@ -50,4 +50,21 @@ export interface PayoutAccountInput {
   account_name: string;
   currency: string;
   is_default: boolean;
+}
+
+export type DocumentType =
+  | "NATIONAL_ID"
+  | "BUSINESS_REGISTRATION"
+  | "TRANSPORT_LICENSE"
+  | "INSURANCE"
+  | "OTHER";
+
+export type DocumentStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export interface OperatorDocument {
+  id: number;
+  document_type: DocumentType;
+  status: DocumentStatus;
+  note: string;
+  created_at: string;
 }

@@ -1,7 +1,10 @@
+// 📄 src/features/operators/api/operators.api.ts   → REPLACE THE WHOLE FILE
 import { apiFetch } from "@/lib/api-client";
 import type {
   CreateOperatorInput,
+  DocumentType,
   Operator,
+  OperatorDocument,
   PayoutAccount,
   PayoutAccountInput,
   UpdateOperatorInput,
@@ -35,4 +38,20 @@ export function listPayoutAccounts(signal?: AbortSignal): Promise<PayoutAccount[
 /** POST /operators/me/payout-accounts/ */
 export function addPayoutAccount(input: PayoutAccountInput): Promise<PayoutAccount> {
   return apiFetch<PayoutAccount>("/operators/me/payout-accounts/", { method: "POST", body: input });
+}
+
+/** GET /operators/me/documents/ */
+export function listDocuments(signal?: AbortSignal): Promise<OperatorDocument[]> {
+  return apiFetch<OperatorDocument[]>("/operators/me/documents/", { signal });
+}
+
+/** POST /operators/me/documents/ (multipart) — upload a verification document. */
+export function uploadDocument(input: {
+  document_type: DocumentType;
+  file: File;
+}): Promise<OperatorDocument> {
+  const form = new FormData();
+  form.append("document_type", input.document_type);
+  form.append("file", input.file);
+  return apiFetch<OperatorDocument>("/operators/me/documents/", { method: "POST", body: form });
 }

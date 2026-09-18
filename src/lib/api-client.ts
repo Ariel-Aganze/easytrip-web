@@ -99,14 +99,17 @@ export async function apiFetch<T>(path: string, opts: RequestOptions = {}): Prom
   const { method = "GET", body, auth = true, signal } = opts;
   const url = `${env.apiUrl}${path}`;
 
+  // FormData bodies are sent as-is (multipart); the browser sets the boundary.
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
+
   const send = async (token: string | null): Promise<Response> => {
     const headers: Record<string, string> = {};
-    if (body !== undefined) headers["Content-Type"] = "application/json";
+    if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
     if (auth && token) headers["Authorization"] = `Bearer ${token}`;
     return fetch(url, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
       signal,
     });
   };
