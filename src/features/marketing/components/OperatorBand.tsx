@@ -79,7 +79,7 @@ export default function OperatorBand() {
                 </div>
                 <div className="rounded-xl border border-white/5 bg-white/5 p-4">
                   <span className="block font-headline-md text-headline-md font-bold text-secondary-container">
-                    $666
+                    $876
                   </span>
                   <span className="font-label-sm text-label-sm text-white/60">
                     {t.operators.dash.netToday}

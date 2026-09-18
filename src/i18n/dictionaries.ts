@@ -16,6 +16,13 @@ const en = {
     forOperators: "For operators",
     login: "Log in",
     signup: "Sign up",
+    logout: "Log out",
+  },
+  roles: {
+    CUSTOMER: "Traveller",
+    OPERATOR: "Operator",
+    AGENT: "Agent",
+    ADMIN: "Administrator",
   },
   hero: {
     badge: "Connecting East & Central Africa",
@@ -432,6 +439,13 @@ const fr: typeof en = {
     forOperators: "Pour les transporteurs",
     login: "Se connecter",
     signup: "S'inscrire",
+    logout: "Se déconnecter",
+  },
+  roles: {
+    CUSTOMER: "Voyageur",
+    OPERATOR: "Transporteur",
+    AGENT: "Agent",
+    ADMIN: "Administrateur",
   },
   hero: {
     badge: "Relier l'Afrique de l'Est et centrale",

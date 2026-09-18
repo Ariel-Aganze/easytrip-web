@@ -6,10 +6,13 @@ import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Locale } from "@/i18n/dictionaries";
+import { useAuth } from "@/features/auth/AuthProvider";
+import UserMenu from "@/components/layout/UserMenu";
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const { locale, setLocale, t } = useI18n();
+  const { status } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -64,18 +67,28 @@ export default function SiteHeader() {
             ))}
           </div>
 
-          <Link
-            href="/login"
-            className="hidden px-3 py-2 font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary sm:inline-flex"
-          >
-            {t.nav.login}
-          </Link>
-          <Link
-            href="/signup"
-            className="inline-flex items-center rounded-full bg-primary px-6 py-2.5 font-label-lg text-label-lg text-on-primary shadow-sm transition-colors hover:bg-primary-container"
-          >
-            {t.nav.signup}
-          </Link>
+          {/* Auth-aware: account menu when signed in, otherwise log in / sign up.
+              During the initial session check we render a spacer to avoid a flash. */}
+          {status === "authenticated" ? (
+            <UserMenu />
+          ) : status === "anonymous" ? (
+            <>
+              <Link
+                href="/login"
+                className="hidden px-3 py-2 font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary sm:inline-flex"
+              >
+                {t.nav.login}
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex items-center rounded-full bg-primary px-6 py-2.5 font-label-lg text-label-lg text-on-primary shadow-sm transition-colors hover:bg-primary-container"
+              >
+                {t.nav.signup}
+              </Link>
+            </>
+          ) : (
+            <div className="h-10 w-10 sm:w-24" aria-hidden />
+          )}
 
           <button
             type="button"
@@ -102,13 +115,15 @@ export default function SiteHeader() {
               {t.nav[item.key]}
             </Link>
           ))}
-          <Link
-            href="/login"
-            onClick={() => setMenuOpen(false)}
-            className="block py-2 font-label-lg text-label-lg text-on-surface"
-          >
-            {t.nav.login}
-          </Link>
+          {status === "anonymous" && (
+            <Link
+              href="/login"
+              onClick={() => setMenuOpen(false)}
+              className="block py-2 font-label-lg text-label-lg text-on-surface"
+            >
+              {t.nav.login}
+            </Link>
+          )}
           <div className="flex items-center gap-2 pt-2">
             {(["en", "fr"] as Locale[]).map((l) => (
               <button
