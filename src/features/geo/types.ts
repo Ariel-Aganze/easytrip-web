@@ -12,3 +12,9 @@ export interface Currency {
   symbol: string;
   decimal_places: number;
 }
+
+export interface City {
+  id: string;
+  name: string;
+  country: string; // ISO code
+}
