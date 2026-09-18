@@ -10,6 +10,7 @@ import { inputClass } from "@/features/auth/fieldStyles";
 import AuthShowcase, { type ShowcaseFeature } from "@/features/auth/AuthShowcase";
 import PhoneField from "@/features/auth/PhoneField";
 import PasswordField from "@/features/auth/PasswordField";
+import { homePathForRole } from "@/features/auth/homePath";
 
 const features: ShowcaseFeature[] = [
   {
@@ -48,14 +49,14 @@ export default function SignupPage() {
     setFieldErrors({});
     setSubmitting(true);
     try {
-      await register({
+      const user = await register({
         role,
         full_name: fullName.trim(),
         phone_number: phone,
         email: email.trim() || undefined,
         password,
       });
-      router.push("/");
+      router.push(homePathForRole(user.role));
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);

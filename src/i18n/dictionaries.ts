@@ -18,12 +18,14 @@ const en = {
     signup: "Sign up",
     logout: "Log out",
   },
+
   roles: {
     CUSTOMER: "Traveller",
     OPERATOR: "Operator",
     AGENT: "Agent",
     ADMIN: "Administrator",
   },
+
   hero: {
     badge: "Connecting East & Central Africa",
     title: "Go anywhere across the region — booked in seconds.",
@@ -53,18 +55,37 @@ const en = {
     paidMobileMoney: "Paid by Mobile Money",
     inclTaxes: "incl. taxes",
   },
+
   trust: {
     heading: "One search, every operator across East & Central Africa",
     subheading: "Cross-border intercity travel made simple and transparent.",
-    countries: { CD: "DR Congo", RW: "Rwanda", UG: "Uganda", KE: "Kenya" },
+    countries: {
+      CD: "DR Congo",
+      RW: "Rwanda",
+      UG: "Uganda",
+      KE: "Kenya",
+    },
     highlights: [
-      { title: "4 countries", desc: "DRC, Rwanda, Uganda & Kenya — and growing." },
-      { title: "Every operator", desc: "Buses, minibuses and taxis in one search." },
-      { title: "Mobile Money", desc: "Pay with the network you already use." },
-      { title: "Instant QR ticket", desc: "Valid at the gate, works offline." },
+      {
+        title: "4 countries",
+        desc: "DRC, Rwanda, Uganda & Kenya — and growing.",
+      },
+      {
+        title: "Every operator",
+        desc: "Buses, minibuses and taxis in one search.",
+      },
+      {
+        title: "Mobile Money",
+        desc: "Pay with the network you already use.",
+      },
+      {
+        title: "Instant QR ticket",
+        desc: "Valid at the gate, works offline.",
+      },
     ],
     partnersLabel: "MOBILE MONEY CHECKOUT PARTNERS",
   },
+
   how: {
     eyebrow: "Simple & instant",
     title: "How it works",
@@ -92,10 +113,12 @@ const en = {
       },
     ],
   },
+
   features: {
     eyebrow: "Why EASYTRIP",
     title: "A search engine for getting there",
-    subtitle: "Predictable, transparent regional travel — without the terminal chaos.",
+    subtitle:
+      "Predictable, transparent regional travel — without the terminal chaos.",
     items: [
       {
         title: "Every operator, one place",
@@ -123,19 +146,29 @@ const en = {
       },
     ],
   },
+
   operators: {
     eyebrow: "For operators",
     title: "Turn your vehicles into a business that runs itself",
     subtitle:
       "Whether you run one Toyota Noah or a fleet of coaches, list your trips, fill your seats and get paid automatically.",
     perks: [
-      { title: "Register in minutes", desc: "Add your vehicles and seat layouts, ready to sell." },
-      { title: "Publish trips, set your prices", desc: "Schedule journeys and price them your way." },
+      {
+        title: "Register in minutes",
+        desc: "Add your vehicles and seat layouts, ready to sell.",
+      },
+      {
+        title: "Publish trips, set your prices",
+        desc: "Schedule journeys and price them your way.",
+      },
       {
         title: "Get paid automatically",
         desc: "Revenue lands on your Mobile Money after every sale — no bank transfer.",
       },
-      { title: "One dashboard", desc: "Track bookings, payouts and passenger manifests in real time." },
+      {
+        title: "One dashboard",
+        desc: "Track bookings, payouts and passenger manifests in real time.",
+      },
     ],
     ctaPrimary: "Become an operator",
     ctaSecondary: "See how it works",
@@ -150,13 +183,22 @@ const en = {
       payoutDetail: "Booking BK-000182 · to M-Pesa",
     },
   },
+
   coverage: {
     eyebrow: "Coverage",
     title: "A growing network across the region",
-    subtitle: "Starting in Central & East Africa and expanding, city by city.",
-    mapAria: "Route network connecting Kinshasa, Bukavu, Goma, Kigali, Kampala and Nairobi",
-    countries: { CD: "DR Congo", RW: "Rwanda", UG: "Uganda", KE: "Kenya" },
+    subtitle:
+      "Starting in Central & East Africa and expanding, city by city.",
+    mapAria:
+      "Route network connecting Kinshasa, Bukavu, Goma, Kigali, Kampala and Nairobi",
+    countries: {
+      CD: "DR Congo",
+      RW: "Rwanda",
+      UG: "Uganda",
+      KE: "Kenya",
+    },
   },
+
   app: {
     eyebrow: "Always with you",
     title: "Your tickets, in your pocket",
@@ -170,11 +212,14 @@ const en = {
     cardScan: "Scan at the boarding gate",
     cardSample: "Sample · Goma → Kigali",
   },
+
   finalCta: {
-    title: "Ready when you are — find your next trip, or start selling seats.",
+    title:
+      "Ready when you are — find your next trip, or start selling seats.",
     searchTrips: "Search trips",
     becomeOperator: "Become an operator",
   },
+
   faq: {
     eyebrow: "FAQ",
     title: "Questions, answered",
@@ -205,6 +250,7 @@ const en = {
       },
     ],
   },
+
   howPage: {
     title: "How EASYTRIP works",
     subtitle:
@@ -213,23 +259,62 @@ const en = {
     travellersTitle: "From search to seat",
     operatorsEyebrow: "For operators",
     operatorsTitle: "From sign-up to payout",
+
     travellerSteps: [
-      { title: "Search your route", desc: "Enter where you're leaving from, where you're going, the date and how many of you." },
-      { title: "Compare options", desc: "Sort by price, duration or rating and filter by vehicle type to find the trip that fits." },
-      { title: "Choose your seat", desc: "See the live seat map and pick your spot — it's held for you while you pay." },
-      { title: "Pay with Mobile Money", desc: "Confirm on your phone with M-Pesa, Airtel, MTN or Orange Money." },
-      { title: "Get your QR ticket", desc: "Your e-ticket arrives instantly and works offline." },
-      { title: "Board", desc: "Show the QR at the gate — one scan and you're checked in." },
+      {
+        title: "Search your route",
+        desc: "Enter where you're leaving from, where you're going, the date and how many of you.",
+      },
+      {
+        title: "Compare options",
+        desc: "Sort by price, duration or rating and filter by vehicle type to find the trip that fits.",
+      },
+      {
+        title: "Choose your seat",
+        desc: "See the live seat map and pick your spot — it's held for you while you pay.",
+      },
+      {
+        title: "Pay with Mobile Money",
+        desc: "Confirm on your phone with M-Pesa, Airtel, MTN or Orange Money.",
+      },
+      {
+        title: "Get your QR ticket",
+        desc: "Your e-ticket arrives instantly and works offline.",
+      },
+      {
+        title: "Board",
+        desc: "Show the QR at the gate — one scan and you're checked in.",
+      },
     ],
+
     operatorSteps: [
-      { title: "Create your account", desc: "Sign up as a company or an individual operator." },
-      { title: "Get verified", desc: "Upload your identification and documents; our team reviews and approves you." },
-      { title: "Add vehicles & seats", desc: "Register your vehicles and lay out their seat maps in minutes." },
-      { title: "Publish trips", desc: "Create routes, schedule trips and set your own prices." },
-      { title: "Receive bookings", desc: "Track bookings and passenger manifests from your dashboard." },
-      { title: "Get paid", desc: "Revenue lands on your Mobile Money automatically after every sale." },
+      {
+        title: "Create your account",
+        desc: "Sign up as a company or an individual operator.",
+      },
+      {
+        title: "Get verified",
+        desc: "Upload your identification and documents; our team reviews and approves you.",
+      },
+      {
+        title: "Add vehicles & seats",
+        desc: "Register your vehicles and lay out their seat maps in minutes.",
+      },
+      {
+        title: "Publish trips",
+        desc: "Create routes, schedule trips and set your own prices.",
+      },
+      {
+        title: "Receive bookings",
+        desc: "Track bookings and passenger manifests from your dashboard.",
+      },
+      {
+        title: "Get paid",
+        desc: "Revenue lands on your Mobile Money automatically after every sale.",
+      },
     ],
   },
+
   pricing: {
     eyebrow: "Pricing",
     title: "You keep more. One clear commission.",
@@ -245,20 +330,48 @@ const en = {
     cardPlatform: "platform commission",
     includedTitle: "What's included",
     included: [
-      { title: "No listing fees", desc: "Publish as many trips and vehicles as you like — free." },
-      { title: "No subscription", desc: "No monthly charge. You only pay when you make a sale." },
-      { title: "Automatic payouts", desc: "Your share lands on your Mobile Money after every confirmed booking." },
-      { title: "Dashboard included", desc: "Bookings, revenue, payouts and manifests, at no extra cost." },
+      {
+        title: "No listing fees",
+        desc: "Publish as many trips and vehicles as you like — free.",
+      },
+      {
+        title: "No subscription",
+        desc: "No monthly charge. You only pay when you make a sale.",
+      },
+      {
+        title: "Automatic payouts",
+        desc: "Your share lands on your Mobile Money after every confirmed booking.",
+      },
+      {
+        title: "Dashboard included",
+        desc: "Bookings, revenue, payouts and manifests, at no extra cost.",
+      },
     ],
     faqTitle: "Pricing questions",
     faqs: [
-      { q: "What does it cost to list my trips?", a: "Nothing. There are no listing fees and no subscription — you can register your vehicles and publish trips for free." },
-      { q: "When do you take a commission?", a: "Only when a seat actually sells. The commission is deducted from the ticket price automatically — never billed separately." },
-      { q: "How much is the commission?", a: "10% by default. It can be adjusted by country, route or operator as we agree commercial terms with you." },
-      { q: "How and when do I get paid?", a: "Automatically to your registered Mobile Money account after each confirmed sale — no bank transfer, no waiting for a manual payout." },
-      { q: "What happens with refunds?", a: "If a trip is cancelled, or a passenger cancels within the policy, the refund is handled automatically and the commission is adjusted accordingly." },
+      {
+        q: "What does it cost to list my trips?",
+        a: "Nothing. There are no listing fees and no subscription — you can register your vehicles and publish trips for free.",
+      },
+      {
+        q: "When do you take a commission?",
+        a: "Only when a seat actually sells. The commission is deducted from the ticket price automatically — never billed separately.",
+      },
+      {
+        q: "How much is the commission?",
+        a: "10% by default. It can be adjusted by country, route or operator as we agree commercial terms with you.",
+      },
+      {
+        q: "How and when do I get paid?",
+        a: "Automatically to your registered Mobile Money account after each confirmed sale — no bank transfer, no waiting for a manual payout.",
+      },
+      {
+        q: "What happens with refunds?",
+        a: "If a trip is cancelled, or a passenger cancels within the policy, the refund is handled automatically and the commission is adjusted accordingly.",
+      },
     ],
   },
+
   contactPage: {
     eyebrow: "Contact & operator sign-up",
     title: "Let's get you moving",
@@ -271,6 +384,7 @@ const en = {
     responseLabel: "Response time",
     responseValue: "We usually reply within a business day",
   },
+
   contactForm: {
     iAmA: "I am a",
     company: "Company",
@@ -281,21 +395,83 @@ const en = {
     namePlaceholder: "Your name",
     country: "Country",
     selectCountry: "Select your country",
-    countries: { CD: "DR Congo", RW: "Rwanda", UG: "Uganda", KE: "Kenya" },
+    countries: {
+      CD: "DR Congo",
+      RW: "Rwanda",
+      UG: "Uganda",
+      KE: "Kenya",
+    },
     phone: "Phone",
     email: "Email",
     optional: "(optional)",
     emailPlaceholder: "you@example.com",
     message: "Message",
-    messagePlaceholder: "Tell us about your vehicles and the routes you run…",
+    messagePlaceholder:
+      "Tell us about your vehicles and the routes you run…",
     send: "Send message",
     sentTitle: "Message sent",
     sentBody: "Thanks — our team will get back to you shortly.",
     sendAnother: "Send another message",
   },
+
+  /* ---------------------------------------------------------------- *
+   * Operator portal
+   * ---------------------------------------------------------------- */
+  operator: {
+    brand: "Operator portal",
+
+    nav: {
+      overview: "Overview",
+      trips: "Trips",
+      vehicles: "Vehicles",
+      bookings: "Bookings",
+      payouts: "Payouts",
+      reviews: "Reviews",
+      settings: "Settings",
+    },
+
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+
+    sampleBadge: "Sample data",
+
+    verifyTitle: "Your account is under review",
+    verifyText:
+      "You can set up your vehicles and trips now. You'll be able to publish and sell once your account is approved.",
+
+    overview: {
+      title: "Overview",
+      subtitle: "A snapshot of your trips, bookings and payouts.",
+      publishTrip: "Publish a trip",
+      seatsSold: "Seats sold",
+      netRevenue: "Net revenue",
+      upcomingTrips: "Upcoming trips",
+      avgRating: "Average rating",
+      thisWeek: "this week",
+      chartTitle: "Bookings this week",
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      upcomingTitle: "Upcoming departures",
+      recentTitle: "Recent bookings",
+      payoutTitle: "Latest payout",
+      viewAll: "View all",
+      seatsLabel: "seats",
+      payoutTo: "to",
+      emptyTrips: "No upcoming trips yet.",
+      emptyBookings: "No bookings yet.",
+      emptyPayout: "No payouts yet.",
+      statusPaid: "Paid",
+      statusPending: "Pending",
+      statusRefunded: "Refunded",
+    },
+
+    soonTitle: "Coming soon",
+    soonText: "We're building this section — it'll appear here shortly.",
+  },
+
   about: article({
     title: "About EASYTRIP",
-    intro: "We're building the digital infrastructure for regional mobility in Central and East Africa.",
+    intro:
+      "We're building the digital infrastructure for regional mobility in Central and East Africa.",
     body: [
       {
         p: [
@@ -309,12 +485,20 @@ const en = {
         ],
       },
       { h: "Get in touch" },
-      { p: ["Questions or partnership ideas? ", { href: "/contact", label: "Contact us" }, "."] },
+      {
+        p: [
+          "Questions or partnership ideas? ",
+          { href: "/contact", label: "Contact us" },
+          ".",
+        ],
+      },
     ],
   }),
+
   careers: article({
     title: "Careers",
-    intro: "Help us connect a region. We're a small team building for millions of travellers.",
+    intro:
+      "Help us connect a region. We're a small team building for millions of travellers.",
     body: [
       {
         p: [
@@ -330,9 +514,11 @@ const en = {
       },
     ],
   }),
+
   help: article({
     title: "Help centre",
-    intro: "Answers to common questions — and how to reach us if you need more.",
+    intro:
+      "Answers to common questions — and how to reach us if you need more.",
     body: [
       {
         p: [
@@ -359,6 +545,7 @@ const en = {
       },
     ],
   }),
+
   terms: article({
     title: "Terms of service",
     intro: "Placeholder — pending legal review before launch.",
@@ -382,9 +569,16 @@ const en = {
         ],
       },
       { h: "Contact" },
-      { p: ["Questions about these terms? ", { href: "/contact", label: "Contact us" }, "."] },
+      {
+        p: [
+          "Questions about these terms? ",
+          { href: "/contact", label: "Contact us" },
+          ".",
+        ],
+      },
     ],
   }),
+
   privacy: article({
     title: "Privacy policy",
     intro: "Placeholder — pending legal review before launch.",
@@ -408,13 +602,24 @@ const en = {
         ],
       },
       { h: "Contact" },
-      { p: ["Questions about your data? ", { href: "/contact", label: "Contact us" }, "."] },
+      {
+        p: [
+          "Questions about your data? ",
+          { href: "/contact", label: "Contact us" },
+          ".",
+        ],
+      },
     ],
   }),
+
   footer: {
     tagline:
       "The regional platform to search, book and pay for transport across Central & East Africa — pay by Mobile Money, board with a QR ticket.",
-    columns: { company: "Company", travellers: "Travellers", operatorsLegal: "Operators & Legal" },
+    columns: {
+      company: "Company",
+      travellers: "Travellers",
+      operatorsLegal: "Operators & Legal",
+    },
     links: {
       about: "About",
       contact: "Contact",
@@ -441,15 +646,18 @@ const fr: typeof en = {
     signup: "S'inscrire",
     logout: "Se déconnecter",
   },
+
   roles: {
     CUSTOMER: "Voyageur",
     OPERATOR: "Transporteur",
     AGENT: "Agent",
     ADMIN: "Administrateur",
   },
+
   hero: {
     badge: "Relier l'Afrique de l'Est et centrale",
-    title: "Allez partout dans la région — réservé en quelques secondes.",
+    title:
+      "Allez partout dans la région — réservé en quelques secondes.",
     subtitle:
       "Comparez bus, minibus et taxis privés à travers la RDC, le Rwanda, l'Ouganda et le Kenya. Payez par Mobile Money et recevez un billet QR instantané.",
     tabBus: "Bus et minibus",
@@ -476,18 +684,39 @@ const fr: typeof en = {
     paidMobileMoney: "Payé par Mobile Money",
     inclTaxes: "taxes comprises",
   },
+
   trust: {
-    heading: "Une seule recherche, tous les transporteurs d'Afrique de l'Est et centrale",
-    subheading: "Le voyage interurbain transfrontalier, simple et transparent.",
-    countries: { CD: "RD Congo", RW: "Rwanda", UG: "Ouganda", KE: "Kenya" },
+    heading:
+      "Une seule recherche, tous les transporteurs d'Afrique de l'Est et centrale",
+    subheading:
+      "Le voyage interurbain transfrontalier, simple et transparent.",
+    countries: {
+      CD: "RD Congo",
+      RW: "Rwanda",
+      UG: "Ouganda",
+      KE: "Kenya",
+    },
     highlights: [
-      { title: "4 pays", desc: "RDC, Rwanda, Ouganda et Kenya — et ça grandit." },
-      { title: "Tous les transporteurs", desc: "Bus, minibus et taxis dans une seule recherche." },
-      { title: "Mobile Money", desc: "Payez avec le réseau que vous utilisez déjà." },
-      { title: "Billet QR instantané", desc: "Valable à l'embarquement, fonctionne hors ligne." },
+      {
+        title: "4 pays",
+        desc: "RDC, Rwanda, Ouganda et Kenya — et ça grandit.",
+      },
+      {
+        title: "Tous les transporteurs",
+        desc: "Bus, minibus et taxis dans une seule recherche.",
+      },
+      {
+        title: "Mobile Money",
+        desc: "Payez avec le réseau que vous utilisez déjà.",
+      },
+      {
+        title: "Billet QR instantané",
+        desc: "Valable à l'embarquement, fonctionne hors ligne.",
+      },
     ],
     partnersLabel: "PARTENAIRES DE PAIEMENT MOBILE MONEY",
   },
+
   how: {
     eyebrow: "Simple et instantané",
     title: "Comment ça marche",
@@ -515,10 +744,12 @@ const fr: typeof en = {
       },
     ],
   },
+
   features: {
     eyebrow: "Pourquoi EASYTRIP",
     title: "Un moteur de recherche pour arriver à destination",
-    subtitle: "Un voyage régional prévisible et transparent — sans le chaos des gares.",
+    subtitle:
+      "Un voyage régional prévisible et transparent — sans le chaos des gares.",
     items: [
       {
         title: "Tous les transporteurs, au même endroit",
@@ -546,19 +777,30 @@ const fr: typeof en = {
       },
     ],
   },
+
   operators: {
     eyebrow: "Pour les transporteurs",
-    title: "Transformez vos véhicules en une activité qui tourne toute seule",
+    title:
+      "Transformez vos véhicules en une activité qui tourne toute seule",
     subtitle:
       "Que vous ayez un seul Toyota Noah ou une flotte d'autocars, publiez vos trajets, remplissez vos sièges et soyez payé automatiquement.",
     perks: [
-      { title: "Inscription en quelques minutes", desc: "Ajoutez vos véhicules et plans de sièges, prêts à la vente." },
-      { title: "Publiez des trajets, fixez vos prix", desc: "Planifiez vos voyages et fixez leurs prix à votre façon." },
+      {
+        title: "Inscription en quelques minutes",
+        desc: "Ajoutez vos véhicules et plans de sièges, prêts à la vente.",
+      },
+      {
+        title: "Publiez des trajets, fixez vos prix",
+        desc: "Planifiez vos voyages et fixez leurs prix à votre façon.",
+      },
       {
         title: "Soyez payé automatiquement",
         desc: "Vos revenus arrivent sur votre Mobile Money après chaque vente — sans virement bancaire.",
       },
-      { title: "Un seul tableau de bord", desc: "Suivez réservations, versements et listes de passagers en temps réel." },
+      {
+        title: "Un seul tableau de bord",
+        desc: "Suivez réservations, versements et listes de passagers en temps réel.",
+      },
     ],
     ctaPrimary: "Devenir transporteur",
     ctaSecondary: "Voir comment ça marche",
@@ -573,13 +815,22 @@ const fr: typeof en = {
       payoutDetail: "Réservation BK-000182 · vers M-Pesa",
     },
   },
+
   coverage: {
     eyebrow: "Couverture",
     title: "Un réseau en pleine croissance dans la région",
-    subtitle: "Nous démarrons en Afrique centrale et de l'Est et nous étendons, ville par ville.",
-    mapAria: "Réseau de trajets reliant Kinshasa, Bukavu, Goma, Kigali, Kampala et Nairobi",
-    countries: { CD: "RD Congo", RW: "Rwanda", UG: "Ouganda", KE: "Kenya" },
+    subtitle:
+      "Nous démarrons en Afrique centrale et de l'Est et nous étendons, ville par ville.",
+    mapAria:
+      "Réseau de trajets reliant Kinshasa, Bukavu, Goma, Kigali, Kampala et Nairobi",
+    countries: {
+      CD: "RD Congo",
+      RW: "Rwanda",
+      UG: "Ouganda",
+      KE: "Kenya",
+    },
   },
+
   app: {
     eyebrow: "Toujours avec vous",
     title: "Vos billets, dans votre poche",
@@ -593,11 +844,14 @@ const fr: typeof en = {
     cardScan: "À scanner à l'embarquement",
     cardSample: "Exemple · Goma → Kigali",
   },
+
   finalCta: {
-    title: "Dès que vous êtes prêt — trouvez votre prochain trajet, ou commencez à vendre des sièges.",
+    title:
+      "Dès que vous êtes prêt — trouvez votre prochain trajet, ou commencez à vendre des sièges.",
     searchTrips: "Rechercher des trajets",
     becomeOperator: "Devenir transporteur",
   },
+
   faq: {
     eyebrow: "FAQ",
     title: "Vos questions, nos réponses",
@@ -628,6 +882,7 @@ const fr: typeof en = {
       },
     ],
   },
+
   howPage: {
     title: "Comment fonctionne EASYTRIP",
     subtitle:
@@ -636,23 +891,62 @@ const fr: typeof en = {
     travellersTitle: "De la recherche au siège",
     operatorsEyebrow: "Pour les transporteurs",
     operatorsTitle: "De l'inscription au versement",
+
     travellerSteps: [
-      { title: "Recherchez votre trajet", desc: "Indiquez votre point de départ, votre destination, la date et le nombre de voyageurs." },
-      { title: "Comparez les options", desc: "Triez par prix, durée ou note et filtrez par type de véhicule pour trouver le trajet qui vous convient." },
-      { title: "Choisissez votre siège", desc: "Consultez le plan des sièges en direct et choisissez le vôtre — il est réservé pendant le paiement." },
-      { title: "Payez par Mobile Money", desc: "Confirmez sur votre téléphone avec M-Pesa, Airtel, MTN ou Orange Money." },
-      { title: "Recevez votre billet QR", desc: "Votre billet arrive instantanément et fonctionne hors ligne." },
-      { title: "Embarquez", desc: "Présentez le QR à l'embarquement — un scan et vous êtes enregistré." },
+      {
+        title: "Recherchez votre trajet",
+        desc: "Indiquez votre point de départ, votre destination, la date et le nombre de voyageurs.",
+      },
+      {
+        title: "Comparez les options",
+        desc: "Triez par prix, durée ou note et filtrez par type de véhicule pour trouver le trajet qui vous convient.",
+      },
+      {
+        title: "Choisissez votre siège",
+        desc: "Consultez le plan des sièges en direct et choisissez le vôtre — il est réservé pendant le paiement.",
+      },
+      {
+        title: "Payez par Mobile Money",
+        desc: "Confirmez sur votre téléphone avec M-Pesa, Airtel, MTN ou Orange Money.",
+      },
+      {
+        title: "Recevez votre billet QR",
+        desc: "Votre billet arrive instantanément et fonctionne hors ligne.",
+      },
+      {
+        title: "Embarquez",
+        desc: "Présentez le QR à l'embarquement — un scan et vous êtes enregistré.",
+      },
     ],
+
     operatorSteps: [
-      { title: "Créez votre compte", desc: "Inscrivez-vous en tant qu'entreprise ou transporteur individuel." },
-      { title: "Faites-vous vérifier", desc: "Téléchargez votre pièce d'identité et vos documents ; notre équipe les examine et vous approuve." },
-      { title: "Ajoutez véhicules et sièges", desc: "Enregistrez vos véhicules et créez leurs plans de sièges en quelques minutes." },
-      { title: "Publiez des trajets", desc: "Créez des itinéraires, planifiez des trajets et fixez vos propres prix." },
-      { title: "Recevez des réservations", desc: "Suivez les réservations et les listes de passagers depuis votre tableau de bord." },
-      { title: "Soyez payé", desc: "Les revenus arrivent automatiquement sur votre Mobile Money après chaque vente." },
+      {
+        title: "Créez votre compte",
+        desc: "Inscrivez-vous en tant qu'entreprise ou transporteur individuel.",
+      },
+      {
+        title: "Faites-vous vérifier",
+        desc: "Téléchargez votre pièce d'identité et vos documents ; notre équipe les examine et vous approuve.",
+      },
+      {
+        title: "Ajoutez véhicules et sièges",
+        desc: "Enregistrez vos véhicules et créez leurs plans de sièges en quelques minutes.",
+      },
+      {
+        title: "Publiez des trajets",
+        desc: "Créez des itinéraires, planifiez des trajets et fixez vos propres prix.",
+      },
+      {
+        title: "Recevez des réservations",
+        desc: "Suivez les réservations et les listes de passagers depuis votre tableau de bord.",
+      },
+      {
+        title: "Soyez payé",
+        desc: "Les revenus arrivent automatiquement sur votre Mobile Money après chaque vente.",
+      },
     ],
   },
+
   pricing: {
     eyebrow: "Tarifs",
     title: "Vous gardez plus. Une seule commission claire.",
@@ -661,27 +955,56 @@ const fr: typeof en = {
     splitTitle: "Comment se fait le partage",
     splitP1:
       "Le voyageur paie le prix du billet que vous fixez. Une fois la vente confirmée, EASYTRIP conserve sa commission et le reste est envoyé sur votre Mobile Money — instantanément et en toute transparence. Vous savez toujours exactement ce que vous recevrez avant de publier un trajet.",
-    splitP2: "Les taux peuvent varier selon le pays et le trajet. Aucun frais caché, jamais.",
+    splitP2:
+      "Les taux peuvent varier selon le pays et le trajet. Aucun frais caché, jamais.",
     cardTicket: "Un billet de 20 $",
     cardCommission: "10 % de commission",
     cardToOperator: "au transporteur",
     cardPlatform: "commission plateforme",
     includedTitle: "Ce qui est inclus",
     included: [
-      { title: "Aucuns frais de publication", desc: "Publiez autant de trajets et de véhicules que vous voulez — gratuitement." },
-      { title: "Aucun abonnement", desc: "Aucun frais mensuel. Vous ne payez que lorsque vous réalisez une vente." },
-      { title: "Versements automatiques", desc: "Votre part arrive sur votre Mobile Money après chaque réservation confirmée." },
-      { title: "Tableau de bord inclus", desc: "Réservations, revenus, versements et listes de passagers, sans frais supplémentaires." },
+      {
+        title: "Aucuns frais de publication",
+        desc: "Publiez autant de trajets et de véhicules que vous voulez — gratuitement.",
+      },
+      {
+        title: "Aucun abonnement",
+        desc: "Aucun frais mensuel. Vous ne payez que lorsque vous réalisez une vente.",
+      },
+      {
+        title: "Versements automatiques",
+        desc: "Votre part arrive sur votre Mobile Money après chaque réservation confirmée.",
+      },
+      {
+        title: "Tableau de bord inclus",
+        desc: "Réservations, revenus, versements et listes de passagers, sans frais supplémentaires.",
+      },
     ],
     faqTitle: "Questions sur les tarifs",
     faqs: [
-      { q: "Combien coûte la publication de mes trajets ?", a: "Rien. Aucuns frais de publication et aucun abonnement — vous pouvez enregistrer vos véhicules et publier des trajets gratuitement." },
-      { q: "Quand prenez-vous une commission ?", a: "Uniquement lorsqu'un siège est réellement vendu. La commission est déduite automatiquement du prix du billet — jamais facturée séparément." },
-      { q: "Quel est le montant de la commission ?", a: "10 % par défaut. Elle peut être ajustée selon le pays, le trajet ou le transporteur, selon les conditions commerciales convenues avec vous." },
-      { q: "Comment et quand suis-je payé ?", a: "Automatiquement sur votre compte Mobile Money enregistré après chaque vente confirmée — sans virement bancaire ni attente d'un versement manuel." },
-      { q: "Que se passe-t-il en cas de remboursement ?", a: "Si un trajet est annulé, ou si un passager annule dans les délais de la politique, le remboursement est traité automatiquement et la commission est ajustée en conséquence." },
+      {
+        q: "Combien coûte la publication de mes trajets ?",
+        a: "Rien. Aucuns frais de publication et aucun abonnement — vous pouvez enregistrer vos véhicules et publier des trajets gratuitement.",
+      },
+      {
+        q: "Quand prenez-vous une commission ?",
+        a: "Uniquement lorsqu'un siège est réellement vendu. La commission est déduite automatiquement du prix du billet — jamais facturée séparément.",
+      },
+      {
+        q: "Quel est le montant de la commission ?",
+        a: "10 % par défaut. Elle peut être ajustée selon le pays, le trajet ou le transporteur, selon les conditions commerciales convenues avec vous.",
+      },
+      {
+        q: "Comment et quand suis-je payé ?",
+        a: "Automatiquement sur votre compte Mobile Money enregistré après chaque vente confirmée — sans virement bancaire ni attente d'un versement manuel.",
+      },
+      {
+        q: "Que se passe-t-il en cas de remboursement ?",
+        a: "Si un trajet est annulé, ou si un passager annule dans les délais de la politique, le remboursement est traité automatiquement et la commission est ajustée en conséquence.",
+      },
     ],
   },
+
   contactPage: {
     eyebrow: "Contact & inscription transporteur",
     title: "Mettons-vous en route",
@@ -692,8 +1015,10 @@ const fr: typeof en = {
     basedLabel: "Basés à",
     basedValue: "Goma · Kigali · Nairobi · Kampala",
     responseLabel: "Délai de réponse",
-    responseValue: "Nous répondons généralement sous un jour ouvrable",
+    responseValue:
+      "Nous répondons généralement sous un jour ouvrable",
   },
+
   contactForm: {
     iAmA: "Je suis",
     company: "Une entreprise",
@@ -704,21 +1029,85 @@ const fr: typeof en = {
     namePlaceholder: "Votre nom",
     country: "Pays",
     selectCountry: "Sélectionnez votre pays",
-    countries: { CD: "RD Congo", RW: "Rwanda", UG: "Ouganda", KE: "Kenya" },
+    countries: {
+      CD: "RD Congo",
+      RW: "Rwanda",
+      UG: "Ouganda",
+      KE: "Kenya",
+    },
     phone: "Téléphone",
     email: "E-mail",
     optional: "(facultatif)",
     emailPlaceholder: "vous@exemple.com",
     message: "Message",
-    messagePlaceholder: "Parlez-nous de vos véhicules et des trajets que vous exploitez…",
+    messagePlaceholder:
+      "Parlez-nous de vos véhicules et des trajets que vous exploitez…",
     send: "Envoyer le message",
     sentTitle: "Message envoyé",
     sentBody: "Merci — notre équipe vous répondra très bientôt.",
     sendAnother: "Envoyer un autre message",
   },
+
+  /* ---------------------------------------------------------------- *
+   * Espace transporteur
+   * ---------------------------------------------------------------- */
+  operator: {
+    brand: "Espace transporteur",
+
+    nav: {
+      overview: "Aperçu",
+      trips: "Trajets",
+      vehicles: "Véhicules",
+      bookings: "Réservations",
+      payouts: "Versements",
+      reviews: "Avis",
+      settings: "Paramètres",
+    },
+
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+
+    sampleBadge: "Données exemple",
+
+    verifyTitle: "Votre compte est en cours de vérification",
+    verifyText:
+      "Vous pouvez déjà configurer vos véhicules et vos trajets. Vous pourrez publier et vendre une fois votre compte approuvé.",
+
+    overview: {
+      title: "Aperçu",
+      subtitle:
+        "Un aperçu de vos trajets, réservations et versements.",
+      publishTrip: "Publier un trajet",
+      seatsSold: "Sièges vendus",
+      netRevenue: "Revenu net",
+      upcomingTrips: "Trajets à venir",
+      avgRating: "Note moyenne",
+      thisWeek: "cette semaine",
+      chartTitle: "Réservations cette semaine",
+      days: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+      upcomingTitle: "Prochains départs",
+      recentTitle: "Réservations récentes",
+      payoutTitle: "Dernier versement",
+      viewAll: "Tout voir",
+      seatsLabel: "sièges",
+      payoutTo: "vers",
+      emptyTrips: "Aucun trajet à venir pour le moment.",
+      emptyBookings: "Aucune réservation pour le moment.",
+      emptyPayout: "Aucun versement pour le moment.",
+      statusPaid: "Payé",
+      statusPending: "En attente",
+      statusRefunded: "Remboursé",
+    },
+
+    soonTitle: "Bientôt disponible",
+    soonText:
+      "Nous construisons cette section — elle apparaîtra ici prochainement.",
+  },
+
   about: article({
     title: "À propos d'EASYTRIP",
-    intro: "Nous bâtissons l'infrastructure numérique de la mobilité régionale en Afrique centrale et de l'Est.",
+    intro:
+      "Nous bâtissons l'infrastructure numérique de la mobilité régionale en Afrique centrale et de l'Est.",
     body: [
       {
         p: [
@@ -732,12 +1121,20 @@ const fr: typeof en = {
         ],
       },
       { h: "Nous contacter" },
-      { p: ["Des questions ou des idées de partenariat ? ", { href: "/contact", label: "Contactez-nous" }, "."] },
+      {
+        p: [
+          "Des questions ou des idées de partenariat ? ",
+          { href: "/contact", label: "Contactez-nous" },
+          ".",
+        ],
+      },
     ],
   }),
+
   careers: article({
     title: "Carrières",
-    intro: "Aidez-nous à relier une région. Nous sommes une petite équipe qui bâtit pour des millions de voyageurs.",
+    intro:
+      "Aidez-nous à relier une région. Nous sommes une petite équipe qui bâtit pour des millions de voyageurs.",
     body: [
       {
         p: [
@@ -753,9 +1150,11 @@ const fr: typeof en = {
       },
     ],
   }),
+
   help: article({
     title: "Centre d'aide",
-    intro: "Des réponses aux questions fréquentes — et comment nous joindre si besoin.",
+    intro:
+      "Des réponses aux questions fréquentes — et comment nous joindre si besoin.",
     body: [
       {
         p: [
@@ -782,9 +1181,11 @@ const fr: typeof en = {
       },
     ],
   }),
+
   terms: article({
     title: "Conditions d'utilisation",
-    intro: "Provisoire — en attente de révision juridique avant le lancement.",
+    intro:
+      "Provisoire — en attente de révision juridique avant le lancement.",
     body: [
       {
         p: [
@@ -805,12 +1206,20 @@ const fr: typeof en = {
         ],
       },
       { h: "Contact" },
-      { p: ["Des questions sur ces conditions ? ", { href: "/contact", label: "Contactez-nous" }, "."] },
+      {
+        p: [
+          "Des questions sur ces conditions ? ",
+          { href: "/contact", label: "Contactez-nous" },
+          ".",
+        ],
+      },
     ],
   }),
+
   privacy: article({
     title: "Politique de confidentialité",
-    intro: "Provisoire — en attente de révision juridique avant le lancement.",
+    intro:
+      "Provisoire — en attente de révision juridique avant le lancement.",
     body: [
       {
         p: [
@@ -831,13 +1240,24 @@ const fr: typeof en = {
         ],
       },
       { h: "Contact" },
-      { p: ["Des questions sur vos données ? ", { href: "/contact", label: "Contactez-nous" }, "."] },
+      {
+        p: [
+          "Des questions sur vos données ? ",
+          { href: "/contact", label: "Contactez-nous" },
+          ".",
+        ],
+      },
     ],
   }),
+
   footer: {
     tagline:
       "La plateforme régionale pour rechercher, réserver et payer le transport en Afrique centrale et de l'Est — payez par Mobile Money, embarquez avec un billet QR.",
-    columns: { company: "Entreprise", travellers: "Voyageurs", operatorsLegal: "Transporteurs & mentions légales" },
+    columns: {
+      company: "Entreprise",
+      travellers: "Voyageurs",
+      operatorsLegal: "Transporteurs & mentions légales",
+    },
     links: {
       about: "À propos",
       contact: "Contact",

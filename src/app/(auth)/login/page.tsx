@@ -8,6 +8,7 @@ import { ApiError } from "@/lib/api-client";
 import AuthShowcase, { type ShowcaseFeature } from "@/features/auth/AuthShowcase";
 import PhoneField from "@/features/auth/PhoneField";
 import PasswordField from "@/features/auth/PasswordField";
+import { homePathForRole } from "@/features/auth/homePath";
 
 const features: ShowcaseFeature[] = [
   {
@@ -38,8 +39,8 @@ export default function LoginPage() {
     setFieldErrors({});
     setSubmitting(true);
     try {
-      await login({ phone_number: phone, password });
-      router.push("/");
+      const user = await login({ phone_number: phone, password });
+      router.push(homePathForRole(user.role));
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
