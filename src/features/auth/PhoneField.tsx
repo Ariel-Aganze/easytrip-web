@@ -1,3 +1,4 @@
+// 📄 src/features/auth/PhoneField.tsx   → REPLACE THE WHOLE FILE
 "use client";
 
 import { useState } from "react";
@@ -19,11 +20,13 @@ export default function PhoneField({
   id,
   label,
   error,
+  required = true,
   onChange,
 }: {
   id: string;
   label: string;
   error?: string;
+  required?: boolean;
   /** Called with the composed E.164 value, e.g. "+243991234567". */
   onChange: (value: string) => void;
 }) {
@@ -59,7 +62,7 @@ export default function PhoneField({
           name={id}
           type="tel"
           inputMode="tel"
-          required
+          required={required}
           autoComplete="tel-national"
           value={local}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => update(dial, e.target.value)}
