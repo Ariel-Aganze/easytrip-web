@@ -414,12 +414,8 @@ const en = {
     sendAnother: "Send another message",
   },
 
-  /* ---------------------------------------------------------------- *
-   * Operator portal
-   * ---------------------------------------------------------------- */
   operator: {
     brand: "Operator portal",
-
     nav: {
       overview: "Overview",
       trips: "Trips",
@@ -429,41 +425,34 @@ const en = {
       reviews: "Reviews",
       settings: "Settings",
     },
-
     openMenu: "Open menu",
     closeMenu: "Close menu",
-
-    sampleBadge: "Sample data",
-
-    verifyTitle: "Your account is under review",
-    verifyText:
-      "You can set up your vehicles and trips now. You'll be able to publish and sell once your account is approved.",
-
     overview: {
       title: "Overview",
-      subtitle: "A snapshot of your trips, bookings and payouts.",
+      subtitle: "Your trips, bookings and payouts at a glance.",
       publishTrip: "Publish a trip",
-      seatsSold: "Seats sold",
-      netRevenue: "Net revenue",
+      seatsSoldToday: "Seats sold today",
+      netRevenueToday: "Net revenue today",
       upcomingTrips: "Upcoming trips",
-      avgRating: "Average rating",
-      thisWeek: "this week",
-      chartTitle: "Bookings this week",
-      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-      upcomingTitle: "Upcoming departures",
-      recentTitle: "Recent bookings",
-      payoutTitle: "Latest payout",
-      viewAll: "View all",
+      confirmedBookings: "Confirmed bookings",
+      upcomingSeatsTitle: "Seats on upcoming trips",
+      seatsFilled: "filled",
       seatsLabel: "seats",
-      payoutTo: "to",
-      emptyTrips: "No upcoming trips yet.",
-      emptyBookings: "No bookings yet.",
-      emptyPayout: "No payouts yet.",
-      statusPaid: "Paid",
-      statusPending: "Pending",
-      statusRefunded: "Refunded",
+      payoutsTitle: "Payouts",
+      payoutsPaid: "Paid out",
+      payoutsPending: "Pending",
+      totalsTitle: "All-time (confirmed)",
+      totalsGross: "Gross sales",
+      totalsNet: "Your earnings",
+      totalsCommission: "Platform commission",
+      totalsCancellations: "Cancellations",
+      loadError: "We couldn't load your dashboard.",
+      retry: "Try again",
+      setupTitle: "Finish setting up your operator profile",
+      setupText:
+        "Add your company details and payout account to start selling trips.",
+      setupCta: "Go to settings",
     },
-
     soonTitle: "Coming soon",
     soonText: "We're building this section — it'll appear here shortly.",
   },
@@ -1048,12 +1037,8 @@ const fr: typeof en = {
     sendAnother: "Envoyer un autre message",
   },
 
-  /* ---------------------------------------------------------------- *
-   * Espace transporteur
-   * ---------------------------------------------------------------- */
   operator: {
     brand: "Espace transporteur",
-
     nav: {
       overview: "Aperçu",
       trips: "Trajets",
@@ -1063,42 +1048,37 @@ const fr: typeof en = {
       reviews: "Avis",
       settings: "Paramètres",
     },
-
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
-
-    sampleBadge: "Données exemple",
-
-    verifyTitle: "Votre compte est en cours de vérification",
-    verifyText:
-      "Vous pouvez déjà configurer vos véhicules et vos trajets. Vous pourrez publier et vendre une fois votre compte approuvé.",
-
     overview: {
       title: "Aperçu",
       subtitle:
-        "Un aperçu de vos trajets, réservations et versements.",
+        "Vos trajets, réservations et versements en un coup d'œil.",
       publishTrip: "Publier un trajet",
-      seatsSold: "Sièges vendus",
-      netRevenue: "Revenu net",
+      seatsSoldToday: "Sièges vendus aujourd'hui",
+      netRevenueToday: "Revenu net aujourd'hui",
       upcomingTrips: "Trajets à venir",
-      avgRating: "Note moyenne",
-      thisWeek: "cette semaine",
-      chartTitle: "Réservations cette semaine",
-      days: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
-      upcomingTitle: "Prochains départs",
-      recentTitle: "Réservations récentes",
-      payoutTitle: "Dernier versement",
-      viewAll: "Tout voir",
+      confirmedBookings: "Réservations confirmées",
+      upcomingSeatsTitle: "Sièges sur les trajets à venir",
+      seatsFilled: "occupés",
       seatsLabel: "sièges",
-      payoutTo: "vers",
-      emptyTrips: "Aucun trajet à venir pour le moment.",
-      emptyBookings: "Aucune réservation pour le moment.",
-      emptyPayout: "Aucun versement pour le moment.",
-      statusPaid: "Payé",
-      statusPending: "En attente",
-      statusRefunded: "Remboursé",
+      payoutsTitle: "Versements",
+      payoutsPaid: "Versés",
+      payoutsPending: "En attente",
+      totalsTitle: "Depuis le début (confirmés)",
+      totalsGross: "Ventes brutes",
+      totalsNet: "Vos revenus",
+      totalsCommission: "Commission plateforme",
+      totalsCancellations: "Annulations",
+      loadError:
+        "Impossible de charger votre tableau de bord.",
+      retry: "Réessayer",
+      setupTitle:
+        "Terminez la configuration de votre profil transporteur",
+      setupText:
+        "Ajoutez les informations de votre entreprise et votre compte de versement pour commencer à vendre des trajets.",
+      setupCta: "Aller aux paramètres",
     },
-
     soonTitle: "Bientôt disponible",
     soonText:
       "Nous construisons cette section — elle apparaîtra ici prochainement.",
