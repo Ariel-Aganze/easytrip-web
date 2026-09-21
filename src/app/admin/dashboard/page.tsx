@@ -4,12 +4,26 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getAdminDashboard } from "@/features/admin/api/admin.api";
-import type { AdminDashboard } from "@/features/admin/types";
+import type { AdminDashboard, AdminPayoutBucket, MoneyByCurrency } from "@/features/admin/types";
 
 type Load = "loading" | "ready" | "error";
 
+function intlLocale(locale: string): string {
+  return locale === "fr" ? "fr-FR" : "en-US";
+}
+
+/** "20.00 USD · 1,000 RWF", or "—" when nothing. */
+function fmtMoney(map: MoneyByCurrency | undefined, locale: string, none: string): string {
+  const entries = Object.entries(map ?? {}).filter(([, v]) => Number(v) > 0);
+  if (entries.length === 0) return none;
+  const l = intlLocale(locale);
+  return entries
+    .map(([cur, amt]) => `${Number(amt).toLocaleString(l, { minimumFractionDigits: 0 })} ${cur}`)
+    .join(" · ");
+}
+
 export default function AdminOverviewPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const o = t.admin.overview;
 
   const [load, setLoad] = useState<Load>("loading");
@@ -80,30 +94,27 @@ export default function AdminOverviewPage() {
     );
   }
 
-  // Read every group defensively — the backend may omit fields it hasn't built.
-  const ops = {
-    total: data.operators?.total ?? 0,
-    pending: data.operators?.pending ?? 0,
-    verified: data.operators?.verified ?? 0,
-    suspended: data.operators?.suspended ?? 0,
+  // Defensive reads — the backend always sends these, but never crash on a partial payload.
+  const ops = data.operators ?? { total: 0, pending: 0, approved: 0, suspended: 0 };
+  const trips = data.trips ?? { published_upcoming: 0 };
+  const bookings = data.bookings ?? { confirmed: 0, today: 0 };
+  const finance = data.finance ?? {
+    gross_volume_by_currency: {},
+    platform_commission_by_currency: {},
+    operator_net_by_currency: {},
+    refunds_by_currency: {},
   };
-  const trips = {
-    published: data.trips?.published ?? 0,
-    upcoming: data.trips?.upcoming ?? 0,
-  };
-  const bookings = {
-    today: data.bookings?.today ?? 0,
-    confirmed: data.bookings?.confirmed ?? 0,
-  };
-  const revenue = data.revenue ?? [];
+  const payments = data.payments ?? { success: 0, failed: 0 };
+  const emptyBucket: AdminPayoutBucket = { count: 0, by_currency: {} };
+  const payouts = data.payouts ?? { success: emptyBucket, pending: emptyBucket, failed: emptyBucket };
 
   return (
     <div className="mx-auto max-w-6xl">
       {heading}
 
-      {/* KPI tiles */}
+      {/* primary KPIs */}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile icon="store" label={o.operators} value={ops.total} />
+        <Tile icon="store" label={o.operators} value={ops.total ?? 0} />
         <Link
           href="/admin/operators"
           className="group rounded-2xl border border-outline-variant/40 bg-surface p-4 transition-colors hover:border-primary md:p-5"
@@ -116,19 +127,24 @@ export default function AdminOverviewPage() {
               chevron_right
             </span>
           </div>
-          <p className="mt-3 font-display-xl text-[28px] leading-none text-on-surface">{ops.pending}</p>
+          <p className="mt-3 font-display-xl text-[28px] leading-none text-on-surface">{ops.pending ?? 0}</p>
           <p className="mt-1 font-label-sm text-label-sm text-on-surface-variant">{o.pending}</p>
         </Link>
-        <Tile icon="event" label={o.upcomingTrips} value={trips.upcoming} />
-        <Tile icon="confirmation_number" label={o.bookingsToday} value={bookings.today} />
+        <Tile icon="event" label={o.upcomingTrips} value={trips.published_upcoming ?? 0} />
+        <Tile icon="confirmation_number" label={o.bookingsToday} value={bookings.today ?? 0} />
       </div>
 
       {/* secondary counts */}
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile icon="verified" label={o.verified} value={ops.verified} muted />
-        <Tile icon="block" label={o.suspended} value={ops.suspended} muted />
-        <Tile icon="route" label={o.publishedTrips} value={trips.published} muted />
-        <Tile icon="task_alt" label={o.confirmedBookings} value={bookings.confirmed} muted />
+        <Tile icon="verified" label={o.approved} value={ops.approved ?? 0} muted />
+        <Tile icon="block" label={o.suspended} value={ops.suspended ?? 0} muted />
+        <Tile icon="task_alt" label={o.confirmedBookings} value={bookings.confirmed ?? 0} muted />
+        <Tile
+          icon="payments"
+          label={`${o.paymentsSuccess} / ${o.paymentsFailed}`}
+          value={`${payments.success ?? 0} / ${payments.failed ?? 0}`}
+          muted
+        />
       </div>
 
       {ops.pending > 0 && (
@@ -141,35 +157,22 @@ export default function AdminOverviewPage() {
         </Link>
       )}
 
-      {/* revenue */}
-      <h2 className="mt-8 font-title-lg text-title-lg text-on-surface">{o.revenueTitle}</h2>
-      {revenue.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-outline-variant/50 bg-surface px-5 py-8 text-center font-body-md text-body-md text-on-surface-variant">
-          {o.noRevenue}
-        </p>
-      ) : (
-        <div className="mt-3 space-y-3">
-          {revenue.map((rev) => (
-            <div key={rev.currency} className="rounded-2xl border border-outline-variant/40 bg-surface p-4 md:p-5">
-              <p className="font-label-md text-label-md text-on-surface-variant">{rev.currency}</p>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-surface-container-low p-3">
-                  <p className="font-label-sm text-label-sm text-on-surface-variant">{o.gross}</p>
-                  <p className="mt-1 truncate font-title-lg text-[16px] text-on-surface">
-                    {rev.gross} {rev.currency}
-                  </p>
-                </div>
-                <div className="rounded-xl bg-surface-container-low p-3">
-                  <p className="font-label-sm text-label-sm text-on-surface-variant">{o.commission}</p>
-                  <p className="mt-1 truncate font-title-lg text-[16px] text-primary">
-                    {rev.commission} {rev.currency}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      {/* finance */}
+      <h2 className="mt-8 font-title-lg text-title-lg text-on-surface">{o.financeTitle}</h2>
+      <div className="mt-3 rounded-2xl border border-outline-variant/40 bg-surface p-4 md:p-5">
+        <MoneyRow label={o.grossVolume} value={fmtMoney(finance.gross_volume_by_currency, locale, o.none)} />
+        <MoneyRow label={o.commission} value={fmtMoney(finance.platform_commission_by_currency, locale, o.none)} emphasis />
+        <MoneyRow label={o.operatorNet} value={fmtMoney(finance.operator_net_by_currency, locale, o.none)} />
+        <MoneyRow label={o.refunds} value={fmtMoney(finance.refunds_by_currency, locale, o.none)} last />
+      </div>
+
+      {/* payouts */}
+      <h2 className="mt-8 font-title-lg text-title-lg text-on-surface">{o.payoutsTitle}</h2>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <PayoutCard label={o.payoutSuccess} bucket={payouts.success} locale={locale} none={o.none} countWord={o.count} tone="ok" />
+        <PayoutCard label={o.payoutPending} bucket={payouts.pending} locale={locale} none={o.none} countWord={o.count} tone="wait" />
+        <PayoutCard label={o.payoutFailed} bucket={payouts.failed} locale={locale} none={o.none} countWord={o.count} tone="bad" />
+      </div>
     </div>
   );
 }
@@ -182,7 +185,7 @@ function Tile({
 }: {
   icon: string;
   label: string;
-  value: number;
+  value: number | string;
   muted?: boolean;
 }) {
   return (
@@ -196,6 +199,65 @@ function Tile({
       </span>
       <p className="mt-3 font-display-xl text-[28px] leading-none text-on-surface">{value}</p>
       <p className="mt-1 font-label-sm text-label-sm text-on-surface-variant">{label}</p>
+    </div>
+  );
+}
+
+function MoneyRow({
+  label,
+  value,
+  emphasis,
+  last,
+}: {
+  label: string;
+  value: string;
+  emphasis?: boolean;
+  last?: boolean;
+}) {
+  return (
+    <div
+      className={`flex flex-wrap items-center justify-between gap-2 py-2.5 ${
+        last ? "" : "border-b border-outline-variant/20"
+      }`}
+    >
+      <span className="font-body-md text-body-md text-on-surface-variant">{label}</span>
+      <span className={`font-title-lg text-[15px] ${emphasis ? "text-primary" : "text-on-surface"}`}>{value}</span>
+    </div>
+  );
+}
+
+function PayoutCard({
+  label,
+  bucket,
+  locale,
+  none,
+  countWord,
+  tone,
+}: {
+  label: string;
+  bucket: AdminPayoutBucket;
+  locale: string;
+  none: string;
+  countWord: string;
+  tone: "ok" | "wait" | "bad";
+}) {
+  const chip =
+    tone === "ok"
+      ? "bg-primary-fixed/60 text-on-primary-fixed-variant"
+      : tone === "wait"
+        ? "bg-secondary-fixed text-on-secondary-fixed"
+        : "bg-error/10 text-error";
+  return (
+    <div className="rounded-2xl border border-outline-variant/40 bg-surface p-4 md:p-5">
+      <div className="flex items-center justify-between">
+        <span className="font-label-md text-label-md text-on-surface-variant">{label}</span>
+        <span className={`rounded-full px-2.5 py-0.5 font-label-sm text-label-sm ${chip}`}>
+          {bucket.count ?? 0} {countWord}
+        </span>
+      </div>
+      <p className="mt-3 truncate font-title-lg text-[15px] text-on-surface">
+        {fmtMoney(bucket.by_currency, locale, none)}
+      </p>
     </div>
   );
 }

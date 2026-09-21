@@ -7,7 +7,9 @@ export function homePathForRole(role: Role): string {
       return "/operator/dashboard";
     case "ADMIN":
       return "/admin/dashboard";
-    // AGENT portal lands here later; travellers go to the home page.
+    case "AGENT":
+      return "/agent/check-in";
+    // Travellers (customers) go to the home page.
     default:
       return "/";
   }

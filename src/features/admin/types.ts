@@ -1,26 +1,37 @@
-export interface AdminRevenueByCurrency {
-  currency: string; // ISO code
-  gross: string; // total ticket sales
-  commission: string; // platform commission earned
+export type MoneyByCurrency = Record<string, string>;
+
+export interface AdminPayoutBucket {
+  count: number;
+  by_currency: MoneyByCurrency;
 }
 
-/** Platform-wide snapshot for the admin overview.
- * Every group is optional: the backend may not send all of them yet, and the
- * page renders defensively with zeros / an empty list rather than crashing. */
 export interface AdminDashboard {
-  operators?: {
-    total?: number;
-    pending?: number; // awaiting verification
-    verified?: number;
-    suspended?: number;
+  operators: {
+    total: number;
+    pending: number;
+    approved: number;
+    suspended: number;
   };
-  trips?: {
-    published?: number;
-    upcoming?: number;
+  trips: {
+    published_upcoming: number;
   };
-  bookings?: {
-    today?: number;
-    confirmed?: number;
+  bookings: {
+    confirmed: number;
+    today: number;
   };
-  revenue?: AdminRevenueByCurrency[];
+  finance: {
+    gross_volume_by_currency: MoneyByCurrency;
+    platform_commission_by_currency: MoneyByCurrency;
+    operator_net_by_currency: MoneyByCurrency;
+    refunds_by_currency: MoneyByCurrency;
+  };
+  payments: {
+    success: number;
+    failed: number;
+  };
+  payouts: {
+    success: AdminPayoutBucket;
+    pending: AdminPayoutBucket;
+    failed: AdminPayoutBucket;
+  };
 }
