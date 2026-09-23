@@ -4,27 +4,34 @@ import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
-import { createVehicle } from "@/features/fleet/api/fleet.api";
-import type { Vehicle, VehicleType } from "@/features/fleet/types";
+import { createVehicle, updateVehicle } from "@/features/fleet/api/fleet.api";
+import type { SeatSelectionMode, Vehicle, VehicleType } from "@/features/fleet/types";
 
 export default function VehicleFormModal({
   vehicleTypes,
+  vehicle,
   onClose,
-  onCreated,
+  onSaved,
 }: {
   vehicleTypes: VehicleType[];
+  /** When provided, the modal edits this vehicle instead of creating a new one. */
+  vehicle?: Vehicle | null;
   onClose: () => void;
-  onCreated: (vehicle: Vehicle) => void;
+  onSaved: (vehicle: Vehicle) => void;
 }) {
   const { t } = useI18n();
   const v = t.operator.vehicles;
+  const editing = Boolean(vehicle);
 
-  const [vehicleType, setVehicleType] = useState("");
-  const [brand, setBrand] = useState("");
-  const [modelName, setModelName] = useState("");
-  const [registration, setRegistration] = useState("");
-  const [capacity, setCapacity] = useState("");
-  const [amenities, setAmenities] = useState("");
+  const [vehicleType, setVehicleType] = useState(vehicle?.vehicle_type ?? "");
+  const [brand, setBrand] = useState(vehicle?.brand ?? "");
+  const [modelName, setModelName] = useState(vehicle?.model_name ?? "");
+  const [registration, setRegistration] = useState(vehicle?.registration_number ?? "");
+  const [capacity, setCapacity] = useState(vehicle ? String(vehicle.capacity) : "");
+  const [amenities, setAmenities] = useState(vehicle?.amenities?.join(", ") ?? "");
+  const [seatMode, setSeatMode] = useState<SeatSelectionMode>(
+    vehicle?.seat_selection_mode ?? "AUTO",
+  );
 
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -41,16 +48,22 @@ export default function VehicleFormModal({
       .map((a) => a.trim())
       .filter(Boolean);
 
+    const payload = {
+      vehicle_type: vehicleType,
+      brand: brand.trim(),
+      model_name: modelName.trim(),
+      registration_number: registration.trim(),
+      capacity: Number(capacity),
+      amenities: amenityList.length ? amenityList : undefined,
+      seat_selection_mode: seatMode,
+    };
+
     try {
-      const created = await createVehicle({
-        vehicle_type: vehicleType,
-        brand: brand.trim(),
-        model_name: modelName.trim(),
-        registration_number: registration.trim(),
-        capacity: Number(capacity),
-        amenities: amenityList.length ? amenityList : undefined,
-      });
-      onCreated(created);
+      const saved =
+        editing && vehicle
+          ? await updateVehicle(vehicle.id, payload)
+          : await createVehicle(payload);
+      onSaved(saved);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.fieldErrors && Object.keys(err.fieldErrors).length ? null : err.message);
@@ -72,7 +85,9 @@ export default function VehicleFormModal({
       />
       <div className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-xl sm:rounded-3xl md:p-8">
         <div className="flex items-center justify-between">
-          <h2 className="font-headline-md text-headline-md tracking-tight text-on-surface">{v.addTitle}</h2>
+          <h2 className="font-headline-md text-headline-md tracking-tight text-on-surface">
+            {editing ? v.editTitle : v.addTitle}
+          </h2>
           <button
             type="button"
             aria-label={v.cancel}
@@ -191,6 +206,27 @@ export default function VehicleFormModal({
           </div>
 
           <div>
+            <label htmlFor="seatMode" className="mb-1 block font-label-sm text-label-sm text-on-surface-variant">
+              {v.seatSelection}
+            </label>
+            <select
+              id="seatMode"
+              value={seatMode}
+              onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                setSeatMode(e.target.value as SeatSelectionMode)
+              }
+              className={inputClass}
+            >
+              <option value="AUTO">{v.seatModeAuto}</option>
+              <option value="FREE">{v.seatModeFree}</option>
+            </select>
+            <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">{v.seatSelectionHint}</p>
+            {fieldErrors.seat_selection_mode && (
+              <p className="mt-1 font-body-sm text-body-sm text-error">{fieldErrors.seat_selection_mode}</p>
+            )}
+          </div>
+
+          <div>
             <label htmlFor="amenities" className="mb-1 block font-label-sm text-label-sm text-on-surface-variant">
               {v.amenities}
             </label>
@@ -218,7 +254,7 @@ export default function VehicleFormModal({
               disabled={submitting}
               className="rounded-full bg-primary px-6 py-2.5 font-label-lg text-label-lg text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? v.saving : v.save}
+              {submitting ? v.saving : editing ? v.saveChanges : v.save}
             </button>
           </div>
         </form>

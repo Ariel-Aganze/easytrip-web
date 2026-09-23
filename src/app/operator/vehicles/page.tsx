@@ -36,6 +36,7 @@ export default function OperatorVehiclesPage() {
   const [reloadKey, setReloadKey] = useState(0);
 
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<Vehicle | null>(null);
   const [seatVehicle, setSeatVehicle] = useState<Vehicle | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -85,6 +86,16 @@ export default function OperatorVehiclesPage() {
       controller.abort();
     };
   }, [reloadKey]);
+
+  function handleSaved(saved: Vehicle) {
+    setVehicles((prev) =>
+      prev.some((x) => x.id === saved.id)
+        ? prev.map((x) => (x.id === saved.id ? saved : x))
+        : [saved, ...prev]
+    );
+    setAdding(false);
+    setEditing(null);
+  }
 
   async function handleDelete(id: string) {
     setDeletingId(id);
@@ -266,11 +277,27 @@ export default function OperatorVehiclesPage() {
                   </p>
                 </div>
 
+                <span className="shrink-0 rounded-full bg-surface-container px-2.5 py-0.5 font-label-sm text-label-sm text-on-surface-variant">
+                  {veh.seat_selection_mode === "FREE" ? v.seatChoiceChip : v.autoSeatChip}
+                </span>
+
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 font-label-sm text-label-sm ${statusChip[veh.status]}`}
                 >
                   {statusLabel(veh.status)}
                 </span>
+
+                <button
+                  type="button"
+                  onClick={() => setEditing(veh)}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline-variant/60 px-3 py-1.5 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    edit
+                  </span>
+
+                  {v.edit}
+                </button>
 
                 <button
                   type="button"
@@ -321,14 +348,15 @@ export default function OperatorVehiclesPage() {
         </ul>
       )}
 
-      {adding && (
+      {(adding || editing) && (
         <VehicleFormModal
           vehicleTypes={types}
-          onClose={() => setAdding(false)}
-          onCreated={(created) => {
-            setVehicles((prev) => [created, ...prev]);
+          vehicle={editing}
+          onClose={() => {
             setAdding(false);
+            setEditing(null);
           }}
+          onSaved={handleSaved}
         />
       )}
 

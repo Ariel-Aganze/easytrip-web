@@ -30,7 +30,11 @@ export interface CreateVehicleInput {
   registration_number: string;
   capacity: number;
   amenities?: string[];
+  seat_selection_mode?: SeatSelectionMode;
 }
+
+/** Fields updatable via PATCH /fleet/vehicles/{id}/ (all optional). */
+export type UpdateVehicleInput = Partial<CreateVehicleInput>;
 
 export interface Seat {
   id: string;

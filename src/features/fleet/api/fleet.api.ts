@@ -1,5 +1,11 @@
 import { apiFetch } from "@/lib/api-client";
-import type { CreateVehicleInput, Seat, Vehicle, VehicleType } from "@/features/fleet/types";
+import type {
+  CreateVehicleInput,
+  Seat,
+  UpdateVehicleInput,
+  Vehicle,
+  VehicleType,
+} from "@/features/fleet/types";
 
 /** DRF page envelope for list endpoints that use the default pagination. */
 interface Paginated<T> {
@@ -30,6 +36,11 @@ export function listVehicles(signal?: AbortSignal): Promise<Vehicle[]> {
 /** POST /fleet/vehicles/ — register a vehicle. */
 export function createVehicle(input: CreateVehicleInput): Promise<Vehicle> {
   return apiFetch<Vehicle>("/fleet/vehicles/", { method: "POST", body: input });
+}
+
+/** PATCH /fleet/vehicles/{id}/ — update a vehicle (partial). */
+export function updateVehicle(id: string, input: UpdateVehicleInput): Promise<Vehicle> {
+  return apiFetch<Vehicle>(`/fleet/vehicles/${id}/`, { method: "PATCH", body: input });
 }
 
 /** DELETE /fleet/vehicles/{id}/ */
