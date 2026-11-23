@@ -17,4 +17,22 @@ export interface Booking {
   payment_status: PaymentStatus;
   ticket_number: string | null;
   created_at: string;
+  // A booking can hold several passengers: passenger_name / seat_number /
+  // ticket_number above are comma-joined summaries; this is the full list.
+  quantity: number;
+  passengers: BookingPassenger[];
+  trip_label: string; // e.g. "Goma → Kigali"
+  departure_datetime: string;
+  commission_amount: string;
+  operator_amount: string;
+  confirmed_at: string | null;
+  cancelled_at: string | null;
+}
+
+export interface BookingPassenger {
+  full_name: string;
+  phone: string;
+  seat_number: string;
+  ticket_number: string | null;
+  ticket_status: "VALID" | "USED" | "CANCELLED" | "NO_SHOW" | null;
 }

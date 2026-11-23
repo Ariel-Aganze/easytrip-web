@@ -11,13 +11,14 @@ import type { EarningsByCurrency, Payout, PayoutStatus } from "@/features/financ
 
 type Load = "loading" | "ready" | "setup" | "error";
 
-const PAYOUT_STATUSES: PayoutStatus[] = ["PENDING", "PROCESSING", "PAID", "FAILED"];
+const PAYOUT_STATUSES: PayoutStatus[] = ["PENDING", "PROCESSING", "SUCCESS", "FAILED", "CANCELLED"];
 
 const statusChip: Record<PayoutStatus, string> = {
   PENDING: "bg-secondary-fixed text-on-secondary-fixed",
   PROCESSING: "bg-primary-fixed/40 text-on-primary-fixed-variant",
-  PAID: "bg-primary-fixed/60 text-on-primary-fixed-variant",
+  SUCCESS: "bg-primary-fixed/60 text-on-primary-fixed-variant",
   FAILED: "bg-error/10 text-error",
+  CANCELLED: "bg-surface-container-high text-on-surface-variant",
 };
 
 export default function OperatorPayoutsPage() {
@@ -92,13 +93,15 @@ export default function OperatorPayoutsPage() {
   }, [load, filterStatus]);
 
   const statusLabel = (st: PayoutStatus) =>
-    st === "PAID"
+    st === "SUCCESS"
       ? p.statusPaid
       : st === "PROCESSING"
         ? p.statusProcessing
         : st === "PENDING"
           ? p.statusPending
-          : p.statusFailed;
+          : st === "CANCELLED"
+            ? p.statusCancelled
+            : p.statusFailed;
 
   const fmtDate = (iso: string) =>
     new Date(iso).toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", {
