@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api-client";
+import { apiFetchAll } from "@/lib/pagination";
 import type {
   CreateVehicleInput,
   Seat,
@@ -7,30 +8,17 @@ import type {
   VehicleType,
 } from "@/features/fleet/types";
 
-/** DRF page envelope for list endpoints that use the default pagination. */
-interface Paginated<T> {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
-}
-
-/** Some list endpoints paginate ({results}); others return a bare array. */
-function toArray<T>(data: T[] | Paginated<T>): T[] {
-  return Array.isArray(data) ? data : data.results;
-}
-
 /** GET /fleet/vehicle-types/ — public, unpaginated list of vehicle types. */
 export function listVehicleTypes(signal?: AbortSignal): Promise<VehicleType[]> {
-  return apiFetch<VehicleType[] | Paginated<VehicleType>>("/fleet/vehicle-types/", {
+  return apiFetchAll<VehicleType>("/fleet/vehicle-types/", {
     auth: false,
     signal,
-  }).then(toArray);
+  });
 }
 
 /** GET /fleet/vehicles/ — the operator's vehicles (paginated). */
 export function listVehicles(signal?: AbortSignal): Promise<Vehicle[]> {
-  return apiFetch<Vehicle[] | Paginated<Vehicle>>("/fleet/vehicles/", { signal }).then(toArray);
+  return apiFetchAll<Vehicle>("/fleet/vehicles/", { signal });
 }
 
 /** POST /fleet/vehicles/ — register a vehicle. */

@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import LoadMoreButton from "@/components/ui/LoadMoreButton";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
 import { getMyOperator } from "@/features/operator/api/operators.api";
-import { listBookings } from "@/features/bookings/api/bookings.api";
+import { listBookings, listBookingsNext } from "@/features/bookings/api/bookings.api";
 import { listTrips } from "@/features/trips/api/trips.api";
 import { listRoutes } from "@/features/routing/api/routing.api";
 import type { Booking, BookingStatus, PaymentStatus } from "@/features/bookings/types";
@@ -39,7 +40,8 @@ export default function OperatorBookingsPage() {
   const [trips, setTrips] = useState<Trip[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [bookingsLoading, setBookingsLoading] = useState(false);
+  const [bookingsNext, setBookingsNext] = useState<string | null>(null);
+  const [bookingsLoading, setBookingsLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
 
   const [filterTrip, setFilterTrip] = useState("");
@@ -49,7 +51,6 @@ export default function OperatorBookingsPage() {
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoad("loading");
 
     getMyOperator(controller.signal)
       .then(() => Promise.all([listTrips(controller.signal), listRoutes(controller.signal)]))
@@ -76,12 +77,12 @@ export default function OperatorBookingsPage() {
     if (load !== "ready") return;
     const controller = new AbortController();
     let active = true;
-    setBookingsLoading(true);
 
     listBookings({ trip: filterTrip || undefined, status: filterStatus || undefined }, controller.signal)
-      .then((rows) => {
+      .then((page) => {
         if (!active) return;
-        setBookings(rows);
+        setBookings(page.items);
+        setBookingsNext(page.next);
         setBookingsLoading(false);
       })
       .catch(() => {
@@ -179,7 +180,11 @@ export default function OperatorBookingsPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{b.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setLoad("loading");
+              setBookingsLoading(true);
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>
@@ -205,7 +210,10 @@ export default function OperatorBookingsPage() {
           <select
             id="filter-trip"
             value={filterTrip}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFilterTrip(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+              setBookingsLoading(true);
+              setFilterTrip(e.target.value);
+            }}
             className={inputClass}
           >
             <option value="">{b.allTrips}</option>
@@ -223,7 +231,10 @@ export default function OperatorBookingsPage() {
           <select
             id="filter-status"
             value={filterStatus}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFilterStatus(e.target.value as "" | BookingStatus)}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+              setBookingsLoading(true);
+              setFilterStatus(e.target.value as "" | BookingStatus);
+            }}
             className={inputClass}
           >
             <option value="">{b.allStatuses}</option>
@@ -270,7 +281,8 @@ export default function OperatorBookingsPage() {
                   <p className="mt-0.5 truncate font-body-sm text-body-sm text-on-surface-variant">{tripMeta(bk.trip)}</p>
                   <p className="mt-0.5 truncate font-body-sm text-body-sm text-on-surface-variant">
                     {bk.reference}
-                    {bk.ticket_number ? ` · ${b.ticket} ${bk.ticket_number}` : ""} · {bk.passenger_phone}
+                    {bk.ticket_number ? ` · ${b.ticket} ${bk.ticket_number}` : ""}
+                    {bk.passenger_phone ? ` · ${bk.passenger_phone}` : ""}
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1">
@@ -285,6 +297,16 @@ export default function OperatorBookingsPage() {
             </li>
           ))}
         </ul>
+      )}
+      {load === "ready" && !bookingsLoading && (
+        <LoadMoreButton
+          next={bookingsNext}
+          fetchNext={listBookingsNext}
+          onLoaded={(page) => {
+            setBookings((prev) => [...prev, ...page.items]);
+            setBookingsNext(page.next);
+          }}
+        />
       )}
     </div>
   );

@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import LoadMoreButton from "@/components/ui/LoadMoreButton";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
 import { getMyOperator } from "@/features/operator/api/operators.api";
-import { getRatingSummary, listReviews } from "@/features/ratings/api/ratings.api";
+import { getRatingSummary, listReviews, listReviewsNext } from "@/features/ratings/api/ratings.api";
 import type { RatingSummary, Review } from "@/features/ratings/types";
 
 type Load = "loading" | "ready" | "setup" | "error";
@@ -37,14 +38,14 @@ export default function OperatorReviewsPage() {
   const [load, setLoad] = useState<Load>("loading");
   const [summary, setSummary] = useState<RatingSummary | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
-  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewsNext, setReviewsNext] = useState<string | null>(null);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
   const [filterRating, setFilterRating] = useState<"" | number>("");
 
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoad("loading");
 
     getMyOperator(controller.signal)
       .then(
@@ -79,12 +80,12 @@ export default function OperatorReviewsPage() {
     if (load !== "ready") return;
     const controller = new AbortController();
     let active = true;
-    setReviewsLoading(true);
 
     listReviews({ rating: filterRating || undefined }, controller.signal)
-      .then((rows) => {
+      .then((page) => {
         if (!active) return;
-        setReviews(rows);
+        setReviews(page.items);
+        setReviewsNext(page.next);
         setReviewsLoading(false);
       })
       .catch(() => {
@@ -154,7 +155,11 @@ export default function OperatorReviewsPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{r.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setLoad("loading");
+              setReviewsLoading(true);
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>
@@ -244,9 +249,10 @@ export default function OperatorReviewsPage() {
           <select
             id="filter-rating"
             value={filterRating === "" ? "" : String(filterRating)}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-              setFilterRating(e.target.value === "" ? "" : Number(e.target.value))
-            }
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+              setReviewsLoading(true);
+              setFilterRating(e.target.value === "" ? "" : Number(e.target.value));
+            }}
             className={inputClass}
           >
             <option value="">{r.allRatings}</option>
@@ -311,6 +317,16 @@ export default function OperatorReviewsPage() {
             </li>
           ))}
         </ul>
+      )}
+      {load === "ready" && !reviewsLoading && (
+        <LoadMoreButton
+          next={reviewsNext}
+          fetchNext={listReviewsNext}
+          onLoaded={(page) => {
+            setReviews((prev) => [...prev, ...page.items]);
+            setReviewsNext(page.next);
+          }}
+        />
       )}
     </div>
   );

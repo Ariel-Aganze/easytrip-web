@@ -1,12 +1,11 @@
 import { apiFetch } from "@/lib/api-client";
+import { apiFetchAll } from "@/lib/pagination";
 import type { AgentMembership } from "@/features/operator/agents.types";
 
-interface Paginated<T> { count: number; next: string | null; previous: string | null; results: T[] }
-function toArray<T>(d: T[] | Paginated<T>): T[] { return Array.isArray(d) ? d : d.results; }
 
 /** GET /operator/agents/ — the operator's agents. */
 export function listAgents(signal?: AbortSignal): Promise<AgentMembership[]> {
-  return apiFetch<AgentMembership[] | Paginated<AgentMembership>>("/operator/agents/", { signal }).then(toArray);
+  return apiFetchAll<AgentMembership>("/operator/agents/", { signal });
 }
 
 /** POST /operator/agents/ — add an agent by phone number (they must already be registered). */

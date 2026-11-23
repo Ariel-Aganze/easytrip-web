@@ -1,8 +1,7 @@
 import { apiFetch } from "@/lib/api-client";
-import type { AdminOperator, AdminOperatorStatus } from "@/features/admin/operators.types";
+import { apiFetchAll } from "@/lib/pagination";
+import type { AdminOperator, AdminOperatorDocument, AdminOperatorStatus } from "@/features/admin/operators.types";
 
-interface Paginated<T> { count: number; next: string | null; previous: string | null; results: T[] }
-function toArray<T>(d: T[] | Paginated<T>): T[] { return Array.isArray(d) ? d : d.results; }
 
 export interface OperatorFilters {
   status?: AdminOperatorStatus;
@@ -13,10 +12,10 @@ export function listAdminOperators(filters: OperatorFilters = {}, signal?: Abort
   const params = new URLSearchParams();
   if (filters.status) params.set("status", filters.status);
   const qs = params.toString();
-  return apiFetch<AdminOperator[] | Paginated<AdminOperator>>(
+  return apiFetchAll<AdminOperator>(
     `/admin/operators/${qs ? `?${qs}` : ""}`,
     { signal },
-  ).then(toArray);
+  );
 }
 
 /** GET /admin/operators/{id}/ — full profile with nested documents + payout_accounts. */
@@ -45,4 +44,18 @@ export function suspendOperator(id: string): Promise<AdminOperator> {
 /** POST /admin/operators/{id}/reactivate/ — reactivate a suspended operator. */
 export function reactivateOperator(id: string): Promise<AdminOperator> {
   return apiFetch<AdminOperator>(`/admin/operators/${id}/reactivate/`, { method: "POST" });
+}
+/** POST /admin/operators/{id}/documents/{doc}/approve/ */
+export function approveDocument(operatorId: string, docId: string): Promise<AdminOperatorDocument> {
+  return apiFetch<AdminOperatorDocument>(`/admin/operators/${operatorId}/documents/${docId}/approve/`, {
+    method: "POST",
+  });
+}
+
+/** POST /admin/operators/{id}/documents/{doc}/reject/ — a note is required. */
+export function rejectDocument(operatorId: string, docId: string, note: string): Promise<AdminOperatorDocument> {
+  return apiFetch<AdminOperatorDocument>(`/admin/operators/${operatorId}/documents/${docId}/reject/`, {
+    method: "POST",
+    body: { note },
+  });
 }

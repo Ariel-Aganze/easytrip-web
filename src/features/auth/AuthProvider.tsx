@@ -20,6 +20,8 @@ interface AuthContextValue {
   login: (input: LoginInput) => Promise<User>;
   register: (input: RegisterInput) => Promise<User>;
   logout: () => Promise<void>;
+  /** Replace the cached user after a profile change (e.g. phone verified). */
+  updateUser: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -33,8 +35,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let active = true;
 
     if (!tokenStore.access && !tokenStore.refresh) {
-      setStatus("anonymous");
-      return;
+      // Tokens live in localStorage, which only exists in the browser, so this
+      // can't be the initial state (the static HTML is rendered without it).
+      // Deferred so the state update isn't synchronous inside the effect.
+      queueMicrotask(() => {
+        if (active) setStatus("anonymous");
+      });
+      return () => {
+        active = false;
+      };
     }
 
     authApi
@@ -87,7 +96,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, status, login, register, logout }),
+    () => ({ user, status, login, register, logout, updateUser: setUser }),
     [user, status, login, register, logout],
   );
 

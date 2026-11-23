@@ -9,6 +9,7 @@ import AuthShowcase, { type ShowcaseFeature } from "@/features/auth/AuthShowcase
 import PhoneField from "@/features/auth/PhoneField";
 import PasswordField from "@/features/auth/PasswordField";
 import { homePathForRole } from "@/features/auth/homePath";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const features: ShowcaseFeature[] = [
   {
@@ -25,6 +26,7 @@ const features: ShowcaseFeature[] = [
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
 
   const [phone, setPhone] = useState("");
@@ -85,6 +87,11 @@ export default function LoginPage() {
               placeholder="••••••••"
               error={fieldErrors.password}
             />
+            <div className="-mt-1 text-right">
+              <Link href="/forgot-password" className="font-label-lg text-label-lg text-primary hover:underline">
+                {t.account.forgotLink}
+              </Link>
+            </div>
 
             <button
               type="submit"

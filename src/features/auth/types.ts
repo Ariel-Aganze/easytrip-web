@@ -11,6 +11,7 @@ export interface User {
   email: string | null;
   full_name: string;
   role: Role;
+  phone_verified: boolean;
   date_joined: string;
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { dictionaries, type Dictionary, type Locale } from "./dictionaries";
 
 type I18nContextValue = {
@@ -11,18 +11,32 @@ type I18nContextValue = {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+// The chosen locale lives in localStorage (an external store). Reading it with
+// useSyncExternalStore keeps the prerendered HTML in English (server snapshot)
+// and switches to the saved choice on hydration, without a state-in-effect.
+const STORAGE_KEY = "locale";
+const CHANGE_EVENT = "easytrip:locale";
 
-  // Restore the saved choice on first load
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("locale");
-      if (saved === "en" || saved === "fr") setLocaleState(saved);
-    } catch {
-      /* localStorage unavailable — ignore */
-    }
-  }, []);
+function readLocale(): Locale {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "fr" ? "fr" : "en";
+  } catch {
+    return "en"; // localStorage unavailable
+  }
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHANGE_EVENT, onChange);
+  window.addEventListener("storage", onChange); // other tabs
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+export function I18nProvider({ children }: { children: React.ReactNode }) {
+  const locale = useSyncExternalStore(subscribe, readLocale, () => "en" as Locale);
 
   // Keep <html lang> in sync
   useEffect(() => {
@@ -30,12 +44,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, [locale]);
 
   function setLocale(next: Locale) {
-    setLocaleState(next);
     try {
-      localStorage.setItem("locale", next);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      /* ignore */
+      /* ignore: the choice just won't persist */
     }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }
 
   return (

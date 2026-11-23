@@ -5,6 +5,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { ApiError } from "@/lib/api-client";
 import { validateTicket } from "@/features/agent/api/agent.api";
 import type { CheckInResult } from "@/features/agent/types";
+import QrScanner from "@/features/agent/components/QrScanner";
 
 export default function AgentCheckInPage() {
   const { t, locale } = useI18n();
@@ -14,6 +15,7 @@ export default function AgentCheckInPage() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<CheckInResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [scanning, setScanning] = useState(false);
 
   const fmtDateTime = (iso: string) =>
     new Date(iso).toLocaleString(locale === "fr" ? "fr-FR" : "en-GB", {
@@ -23,6 +25,20 @@ export default function AgentCheckInPage() {
       minute: "2-digit",
     });
 
+  async function check(value: string) {
+    setSubmitting(true);
+    setError(null);
+    setResult(null);
+    try {
+      const res = await validateTicket(value);
+      setResult(res);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : c.error);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (token.trim() === "") {
@@ -30,17 +46,13 @@ export default function AgentCheckInPage() {
       setResult(null);
       return;
     }
-    setSubmitting(true);
-    setError(null);
-    setResult(null);
-    try {
-      const res = await validateTicket(token.trim());
-      setResult(res);
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : c.error);
-    } finally {
-      setSubmitting(false);
-    }
+    await check(token.trim());
+  }
+
+  function handleScan(value: string) {
+    setScanning(false); // stop the camera while we check
+    setToken(value);
+    check(value);
   }
 
   function reset() {
@@ -71,7 +83,10 @@ export default function AgentCheckInPage() {
           </div>
           <button
             type="button"
-            onClick={reset}
+            onClick={() => {
+              reset();
+              setScanning(true); // straight back to scanning the next passenger
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-label-lg text-label-lg text-on-primary transition-colors hover:bg-primary-container"
           >
             <span className="material-symbols-outlined text-[20px]">qr_code_scanner</span>
@@ -80,7 +95,40 @@ export default function AgentCheckInPage() {
         </div>
       )}
 
-      {/* form (hidden once a result is shown) */}
+      {/* camera scanner */}
+      {!result && (
+        <div className="mt-6 space-y-3">
+          {scanning ? (
+            <>
+              <QrScanner onScan={handleScan} />
+              <button
+                type="button"
+                onClick={() => setScanning(false)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-outline-variant/60 px-6 py-3 font-label-lg text-label-lg text-on-surface hover:border-primary hover:text-primary"
+              >
+                {c.stopCamera}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setError(null);
+                setScanning(true);
+              }}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-title-lg text-[16px] text-on-primary shadow-sm transition-colors hover:bg-primary-container"
+            >
+              <span className="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+              {c.scanWithCamera}
+            </button>
+          )}
+          {submitting && scanning === false && !error && (
+            <p className="text-center font-body-sm text-body-sm text-on-surface-variant">{c.validating}</p>
+          )}
+        </div>
+      )}
+
+      {/* manual entry (hidden once a result is shown) */}
       {!result && (
         <form onSubmit={handleSubmit} className="mt-6 rounded-3xl border border-outline-variant/40 bg-surface p-5 md:p-6">
           <p className="flex items-start gap-2 font-body-sm text-body-sm text-on-surface-variant">

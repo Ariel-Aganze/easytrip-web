@@ -20,6 +20,8 @@ import type { Route } from "@/features/routing/types";
 import type { Vehicle } from "@/features/fleet/types";
 import type { City, Currency } from "@/features/geo/types";
 import TripFormModal from "@/features/trips/components/TripFormModal";
+import AssignDriverModal from "@/features/trips/components/AssignDriverModal";
+import { listDrivers, type Driver } from "@/features/fleet/drivers";
 import TripManifestModal from "@/features/bookings/components/TripManifestModal";
 
 type Load = "loading" | "ready" | "setup" | "error";
@@ -45,6 +47,9 @@ export default function OperatorTripsPage() {
   const [reloadKey, setReloadKey] = useState(0);
 
   const [adding, setAdding] = useState(false);
+  const [editingTrip, setEditingTrip] = useState<Trip | null>(null);
+  const [driverTrip, setDriverTrip] = useState<Trip | null>(null);
+  const [drivers, setDrivers] = useState<Driver[]>([]);
   const [pending, setPending] = useState<Pending>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [manifestTrip, setManifestTrip] = useState<Trip | null>(null);
@@ -52,7 +57,6 @@ export default function OperatorTripsPage() {
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoad("loading");
 
     getMyOperator(controller.signal)
       .then(() =>
@@ -62,6 +66,7 @@ export default function OperatorTripsPage() {
           listVehicles(controller.signal),
           listCities(controller.signal),
           listCurrencies(controller.signal),
+          listDrivers(controller.signal),
         ]),
       )
       .then((result) => {
@@ -71,6 +76,7 @@ export default function OperatorTripsPage() {
         setVehicles(result[2]);
         setCities(result[3]);
         setCurrencies(result[4]);
+        setDrivers(result[5]);
         setLoad("ready");
       })
       .catch((err) => {
@@ -204,7 +210,10 @@ export default function OperatorTripsPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{tr.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setLoad("loading");
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>
@@ -245,6 +254,7 @@ export default function OperatorTripsPage() {
                   </div>
                   <p className="mt-0.5 truncate font-body-sm text-body-sm text-on-surface-variant">
                     {vehicleLabel(trip.vehicle)} · {fmtDate(trip.departure_datetime)}
+                    {trip.driver_name ? ` · ${tr.driverLabel}: ${trip.driver_name}` : ""}
                   </p>
                   <p className="mt-0.5 font-body-sm text-body-sm text-on-surface-variant">
                     {trip.price} {trip.currency} ·{" "}
@@ -264,6 +274,18 @@ export default function OperatorTripsPage() {
                     <span className="material-symbols-outlined text-[18px]">group</span>
                     {tr.viewBookings}
                   </button>
+                  {trip.status === "DRAFT" && (
+                    <button type="button" onClick={() => setEditingTrip(trip)} className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 px-3.5 py-1.5 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary disabled:opacity-60">
+                      <span className="material-symbols-outlined text-[18px]">edit</span>
+                      {tr.edit}
+                    </button>
+                  )}
+                  {trip.status === "PUBLISHED" && (
+                    <button type="button" onClick={() => setDriverTrip(trip)} className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 px-3.5 py-1.5 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary disabled:opacity-60">
+                      <span className="material-symbols-outlined text-[18px]">id_card</span>
+                      {tr.assignDriver}
+                    </button>
+                  )}
                   {trip.status === "DRAFT" && (
                     <button
                       type="button"
@@ -338,8 +360,40 @@ export default function OperatorTripsPage() {
         </ul>
       )}
 
+      {editingTrip && (
+        <TripFormModal
+          key={editingTrip.id}
+          trip={editingTrip}
+          drivers={drivers}
+          vehicles={vehicles}
+          routes={routes}
+          cities={cities}
+          currencies={currencies}
+          onClose={() => setEditingTrip(null)}
+          onRouteCreated={(route) => setRoutes((prev) => [route, ...prev])}
+          onCreated={(saved) => {
+            setTrips((prev) => prev.map((x) => (x.id === saved.id ? saved : x)));
+            setEditingTrip(null);
+          }}
+        />
+      )}
+
+      {driverTrip && (
+        <AssignDriverModal
+          key={driverTrip.id}
+          trip={driverTrip}
+          drivers={drivers}
+          onClose={() => setDriverTrip(null)}
+          onSaved={(saved) => {
+            setTrips((prev) => prev.map((x) => (x.id === saved.id ? saved : x)));
+            setDriverTrip(null);
+          }}
+        />
+      )}
+
       {adding && (
         <TripFormModal
+          drivers={drivers}
           vehicles={vehicles}
           routes={routes}
           cities={cities}

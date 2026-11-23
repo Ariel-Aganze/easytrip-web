@@ -13,4 +13,8 @@ function readApiUrl(): string {
 export const env = {
   /** Base URL of the Django API, e.g. http://localhost:8000/api/v1 */
   apiUrl: readApiUrl(),
+  /** Sentry DSN for browser error reporting; empty disables it. */
+  sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN?.trim() ?? "",
+  /** Deployment name shown in Sentry, e.g. "production" or "staging". */
+  environment: process.env.NEXT_PUBLIC_ENVIRONMENT?.trim() || "development",
 } as const;

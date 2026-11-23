@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import LoadMoreButton from "@/components/ui/LoadMoreButton";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
 import { getMyOperator } from "@/features/operator/api/operators.api";
-import { getEarnings, listPayouts } from "@/features/finance/api/finance.api";
+import { getEarnings, listPayouts, listPayoutsNext } from "@/features/finance/api/finance.api";
 import type { EarningsByCurrency, Payout, PayoutStatus } from "@/features/finance/types";
 
 type Load = "loading" | "ready" | "setup" | "error";
@@ -28,14 +29,14 @@ export default function OperatorPayoutsPage() {
   const [load, setLoad] = useState<Load>("loading");
   const [earnings, setEarnings] = useState<EarningsByCurrency[]>([]);
   const [payouts, setPayouts] = useState<Payout[]>([]);
-  const [payoutsLoading, setPayoutsLoading] = useState(false);
+  const [payoutsNext, setPayoutsNext] = useState<string | null>(null);
+  const [payoutsLoading, setPayoutsLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
   const [filterStatus, setFilterStatus] = useState<"" | PayoutStatus>("");
 
     useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoad("loading");
 
     getMyOperator(controller.signal)
       .then(
@@ -72,12 +73,12 @@ export default function OperatorPayoutsPage() {
     if (load !== "ready") return;
     const controller = new AbortController();
     let active = true;
-    setPayoutsLoading(true);
 
     listPayouts({ status: filterStatus || undefined }, controller.signal)
-      .then((rows) => {
+      .then((page) => {
         if (!active) return;
-        setPayouts(rows);
+        setPayouts(page.items);
+        setPayoutsNext(page.next);
         setPayoutsLoading(false);
       })
       .catch(() => {
@@ -162,7 +163,11 @@ export default function OperatorPayoutsPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{p.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setLoad("loading");
+              setPayoutsLoading(true);
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>
@@ -209,7 +214,10 @@ export default function OperatorPayoutsPage() {
           <select
             id="filter-status"
             value={filterStatus}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFilterStatus(e.target.value as "" | PayoutStatus)}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+              setPayoutsLoading(true);
+              setFilterStatus(e.target.value as "" | PayoutStatus);
+            }}
             className={inputClass}
           >
             <option value="">{p.allStatuses}</option>
@@ -267,6 +275,16 @@ export default function OperatorPayoutsPage() {
             </li>
           ))}
         </ul>
+      )}
+      {load === "ready" && !payoutsLoading && (
+        <LoadMoreButton
+          next={payoutsNext}
+          fetchNext={listPayoutsNext}
+          onLoaded={(page) => {
+            setPayouts((prev) => [...prev, ...page.items]);
+            setPayoutsNext(page.next);
+          }}
+        />
       )}
     </div>
   );

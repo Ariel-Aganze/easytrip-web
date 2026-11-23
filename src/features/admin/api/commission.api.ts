@@ -1,12 +1,11 @@
 import { apiFetch } from "@/lib/api-client";
+import { apiFetchAll } from "@/lib/pagination";
 import type { CommissionPreview, CommissionRule, CommissionRuleInput } from "@/features/admin/commission.types";
 
-interface Paginated<T> { count: number; next: string | null; previous: string | null; results: T[] }
-function toArray<T>(d: T[] | Paginated<T>): T[] { return Array.isArray(d) ? d : d.results; }
 
 /** GET /admin/commission-rules/ — all commission rules. */
 export function listCommissionRules(signal?: AbortSignal): Promise<CommissionRule[]> {
-  return apiFetch<CommissionRule[] | Paginated<CommissionRule>>("/admin/commission-rules/", { signal }).then(toArray);
+  return apiFetchAll<CommissionRule>("/admin/commission-rules/", { signal });
 }
 
 /** POST /admin/commission-rules/ — create a rule. */

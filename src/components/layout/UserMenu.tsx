@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/features/auth/AuthProvider";
@@ -66,6 +67,14 @@ export default function UserMenu() {
               {t.roles[user.role]}
             </p>
           </div>
+          <Link
+            href="/account"
+            role="menuitem"
+            className="flex w-full items-center gap-2 px-4 py-3 text-left font-label-lg text-label-lg text-on-surface transition-colors hover:bg-surface-container"
+          >
+            <span className="material-symbols-outlined text-[20px] text-on-surface-variant">manage_accounts</span>
+            {t.account.menu}
+          </Link>
           <button
             type="button"
             role="menuitem"

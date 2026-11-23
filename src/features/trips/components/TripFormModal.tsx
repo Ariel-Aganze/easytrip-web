@@ -5,14 +5,25 @@ import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
-import { createTrip } from "@/features/trips/api/trips.api";
+import { createTrip, updateTrip } from "@/features/trips/api/trips.api";
+import type { Driver } from "@/features/fleet/drivers";
 import { createRoute } from "@/features/routing/api/routing.api";
 import type { Trip } from "@/features/trips/types";
 import type { Route } from "@/features/routing/types";
 import type { Vehicle } from "@/features/fleet/types";
 import type { City, Currency } from "@/features/geo/types";
 
+/** ISO timestamp -> value for <input type="datetime-local"> (browser local time). */
+function toLocalInput(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 export default function TripFormModal({
+  trip,
+  drivers = [],
   vehicles,
   routes,
   cities,
@@ -21,6 +32,9 @@ export default function TripFormModal({
   onRouteCreated,
   onCreated,
 }: {
+  /** When set, edits this DRAFT trip instead of creating one. */
+  trip?: Trip | null;
+  drivers?: Driver[];
   vehicles: Vehicle[];
   routes: Route[];
   cities: City[];
@@ -32,15 +46,20 @@ export default function TripFormModal({
   const { t } = useI18n();
   const tr = t.operator.trips;
 
-  const [routeMode, setRouteMode] = useState<"existing" | "new">(routes.length > 0 ? "existing" : "new");
-  const [routeId, setRouteId] = useState("");
+  const editing = Boolean(trip);
+  const [routeMode, setRouteMode] = useState<"existing" | "new">(
+    trip || routes.length > 0 ? "existing" : "new",
+  );
+  const [routeId, setRouteId] = useState(trip?.route ?? "");
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
-  const [vehicleId, setVehicleId] = useState("");
-  const [departure, setDeparture] = useState("");
-  const [arrival, setArrival] = useState("");
-  const [price, setPrice] = useState("");
-  const [currency, setCurrency] = useState("");
+  const [vehicleId, setVehicleId] = useState(trip?.vehicle ?? "");
+  const [driverId, setDriverId] = useState(trip?.driver ?? "");
+  const [departure, setDeparture] = useState(toLocalInput(trip?.departure_datetime));
+  const [arrival, setArrival] = useState(toLocalInput(trip?.arrival_datetime));
+  const [price, setPrice] = useState(trip?.price ?? "");
+  const [currency, setCurrency] = useState(trip?.currency ?? "");
+  const activeDrivers = drivers.filter((d) => d.status === "ACTIVE" || d.id === trip?.driver);
 
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -65,15 +84,16 @@ export default function TripFormModal({
         route = created.id;
       }
 
-      const trip = await createTrip({
+      const payload = {
         route,
         vehicle: vehicleId,
+        driver: driverId || null,
         departure_datetime: new Date(departure).toISOString(),
         arrival_datetime: arrival ? new Date(arrival).toISOString() : undefined,
         price,
         currency,
-      });
-      onCreated(trip);
+      };
+      onCreated(trip ? await updateTrip(trip.id, payload) : await createTrip(payload));
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.fieldErrors && Object.keys(err.fieldErrors).length ? null : err.message);
@@ -88,11 +108,16 @@ export default function TripFormModal({
   const noVehicles = vehicles.length === 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label={editing ? tr.editTitle : tr.addTitle}
+    >
       <button type="button" aria-label={tr.cancel} onClick={onClose} className="absolute inset-0 bg-inverse-surface/40" />
       <div className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-xl sm:rounded-3xl md:p-8">
         <div className="flex items-center justify-between">
-          <h2 className="font-headline-md text-headline-md tracking-tight text-on-surface">{tr.addTitle}</h2>
+          <h2 className="font-headline-md text-headline-md tracking-tight text-on-surface">{editing ? tr.editTitle : tr.addTitle}</h2>
           <button
             type="button"
             aria-label={tr.cancel}
@@ -238,6 +263,28 @@ export default function TripFormModal({
                 )}
               </div>
 
+              {/* driver (optional) */}
+              <div>
+                <label htmlFor="driver" className="mb-1 block font-label-sm text-label-sm text-on-surface-variant">
+                  {tr.driver}
+                </label>
+                <select
+                  id="driver"
+                  value={driverId}
+                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setDriverId(e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">{tr.noDriver}</option>
+                  {activeDrivers.map((drv) => (
+                    <option key={drv.id} value={drv.id}>
+                      {drv.full_name}
+                      {drv.license_valid ? "" : ` (${tr.licenseExpired})`}
+                    </option>
+                  ))}
+                </select>
+                {fieldErrors.driver && <p className="mt-1 font-body-sm text-body-sm text-error">{fieldErrors.driver}</p>}
+              </div>
+
               {/* departure + arrival */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -333,7 +380,7 @@ export default function TripFormModal({
                   disabled={submitting}
                   className="rounded-full bg-primary px-6 py-2.5 font-label-lg text-label-lg text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {submitting ? tr.saving : tr.save}
+                  {submitting ? tr.saving : editing ? tr.saveChanges : tr.save}
                 </button>
               </div>
             </form>

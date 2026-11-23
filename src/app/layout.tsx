@@ -4,6 +4,7 @@ import "material-symbols/outlined.css"; // self-hosted Material Symbols icons (n
 import "./globals.css";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { AuthProvider } from "@/features/auth/AuthProvider";
+import ErrorReporting from "@/components/ErrorReporting";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,6 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <ErrorReporting />
         <I18nProvider>
           <AuthProvider>{children}</AuthProvider>
         </I18nProvider>

@@ -4,6 +4,8 @@ export interface Trip {
   id: string;
   route: string; // Route id
   vehicle: string; // Vehicle id
+  driver: string | null; // Driver id
+  driver_name: string | null;
   departure_datetime: string;
   arrival_datetime: string | null;
   price: string;
@@ -19,6 +21,7 @@ export interface Trip {
 export interface CreateTripInput {
   route: string;
   vehicle: string;
+  driver?: string | null;
   departure_datetime: string; // ISO
   arrival_datetime?: string; // ISO
   price: string;

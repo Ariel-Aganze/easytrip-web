@@ -41,8 +41,6 @@ export default function TripManifestModal({
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoading(true);
-    setLoadError(false);
     listTripBookings(tripId, controller.signal)
       .then((rows) => {
         if (!active) return;
@@ -119,7 +117,11 @@ export default function TripManifestModal({
             <p className="font-body-sm text-body-sm text-error">{b.loadError}</p>
             <button
               type="button"
-              onClick={() => setReloadKey((k) => k + 1)}
+              onClick={() => {
+                setLoading(true);
+                setLoadError(false);
+                setReloadKey((k) => k + 1);
+              }}
               className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 px-4 py-2 font-label-sm text-label-sm text-on-surface transition-colors hover:border-primary hover:text-primary"
             >
               <span className="material-symbols-outlined text-[18px]">refresh</span>

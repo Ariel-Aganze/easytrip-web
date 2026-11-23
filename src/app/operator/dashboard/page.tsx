@@ -52,7 +52,6 @@ export default function OperatorOverviewPage() {
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setState({ status: "loading" });
 
     getOperatorDashboard(controller.signal)
       .then((data) => {
@@ -136,7 +135,10 @@ export default function OperatorOverviewPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{o.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setState({ status: "loading" });
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>

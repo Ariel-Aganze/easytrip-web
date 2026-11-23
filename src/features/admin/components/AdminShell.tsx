@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Locale } from "@/i18n/dictionaries";
 import UserMenu from "@/components/layout/UserMenu";
@@ -10,7 +10,15 @@ import UserMenu from "@/components/layout/UserMenu";
 const ADMIN_NAV = [
   { key: "overview", href: "/admin/dashboard", icon: "dashboard" },
   { key: "operators", href: "/admin/operators", icon: "store" },
-  { key: "finance", href: "/admin/finance", icon: "account_balance" },
+  { key: "vehicles", href: "/admin/vehicles", icon: "airport_shuttle" },
+  { key: "trips", href: "/admin/trips", icon: "route" },
+  { key: "users", href: "/admin/users", icon: "group" },
+  { key: "payments", href: "/admin/payments", icon: "payments" },
+  { key: "payouts", href: "/admin/payouts", icon: "account_balance_wallet" },
+  { key: "refunds", href: "/admin/refunds", icon: "currency_exchange" },
+  { key: "reconciliation", href: "/admin/reconciliation", icon: "balance" },
+  { key: "commissions", href: "/admin/finance", icon: "percent" },
+  { key: "audit", href: "/admin/audit", icon: "history" },
   { key: "config", href: "/admin/config", icon: "settings" },
 ] as const;
 
@@ -82,12 +90,11 @@ function LocaleToggle() {
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   const pathname = usePathname();
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
-  // Close the mobile drawer whenever the route changes.
-  useEffect(() => {
-    setDrawerOpen(false);
-  }, [pathname]);
+  // The drawer remembers the route it was opened on, so navigating closes it
+  // without an effect (no extra render).
+  const [drawerPath, setDrawerPath] = useState<string | null>(null);
+  const drawerOpen = drawerPath === pathname;
+  const setDrawerOpen = (open: boolean) => setDrawerPath(open ? pathname : null);
 
   return (
     <div className="min-h-screen bg-surface-container-low">

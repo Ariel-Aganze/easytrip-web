@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import CancellationPolicyCard from "@/features/operator/components/CancellationPolicyCard";
 import { ApiError } from "@/lib/api-client";
 import { getMyOperator } from "@/features/operator/api/operators.api";
 import { listCountries, listCurrencies } from "@/features/geo/api/geo.api";
@@ -26,7 +27,6 @@ export default function OperatorSettingsPage() {
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoad("loading");
 
     // The operator profile is a 404 until it exists — treat that as "no profile yet".
     const opPromise = getMyOperator(controller.signal).catch((err) => {
@@ -79,7 +79,10 @@ export default function OperatorSettingsPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{s.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setLoad("loading");
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>
@@ -98,6 +101,7 @@ export default function OperatorSettingsPage() {
         <OperatorProfileForm operator={operator} countries={countries} onSaved={setOperator} />
         {operator && <PayoutAccounts currencies={currencies} />}
         {operator && <OperatorDocuments />}
+        {operator?.status === "APPROVED" && <CancellationPolicyCard />}
       </div>
     </div>
   );

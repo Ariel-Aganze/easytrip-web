@@ -28,11 +28,8 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit
 
-      # TODO(phase 4.1): 29 existing React Compiler lint errors. Remove
-      # `continue-on-error` once they are fixed so lint blocks merges.
       - name: Lint
         run: npm run lint
-        continue-on-error: true
 
       - name: Build (static export)
         run: npm run build

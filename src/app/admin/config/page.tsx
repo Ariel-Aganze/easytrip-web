@@ -20,7 +20,6 @@ export default function AdminConfigPage() {
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setLoad("loading");
 
     Promise.all([
       listCurrencies(controller.signal),
@@ -78,7 +77,10 @@ export default function AdminConfigPage() {
           <p className="mt-5 font-body-md text-body-md text-on-surface-variant">{c.loadError}</p>
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={() => {
+              setLoad("loading");
+              setReloadKey((k) => k + 1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 px-5 py-2.5 font-label-lg text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>

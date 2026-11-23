@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ApiError } from "@/lib/api-client";
 import {
+  approveDocument,
   approveOperator,
   getAdminOperator,
   reactivateOperator,
+  rejectDocument,
   rejectOperator,
   suspendOperator,
 } from "@/features/admin/api/operators.api";
@@ -42,6 +44,17 @@ const PROVIDER_LABELS: Record<string, string> = {
 const providerLabel = (p: string) =>
   PROVIDER_LABELS[p] ?? p.replace(/_/g, " ");
 
+// Defined at module level: a component declared inside render is a new type on
+// every render, so React would remount it (and lose state/focus) each time.
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p className="font-label-sm text-label-sm text-on-surface-variant">{label}</p>
+      <p className="mt-0.5 font-body-md text-body-md text-on-surface">{value || "—"}</p>
+    </div>
+  );
+}
+
 export default function OperatorReviewModal({
   operatorId,
   onClose,
@@ -67,9 +80,6 @@ export default function OperatorReviewModal({
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-
-    setLoading(true);
-    setLoadError(false);
 
     getAdminOperator(operatorId, controller.signal)
       .then((op) => {
@@ -125,6 +135,26 @@ export default function OperatorReviewModal({
               ? s.docTypeOther
               : dt.replace(/_/g, " ");
 
+  async function reviewDocument(docId: string, approve: boolean) {
+    let note = "";
+    if (!approve) {
+      const answer = window.prompt(a.docRejectPrompt);
+      if (!answer?.trim()) return;
+      note = answer.trim();
+    }
+    setActionError(null);
+    try {
+      const updated = approve
+        ? await approveDocument(operatorId, docId)
+        : await rejectDocument(operatorId, docId, note);
+      setOperator((op) =>
+        op ? { ...op, documents: (op.documents ?? []).map((d) => (d.id === docId ? { ...d, ...updated } : d)) } : op,
+      );
+    } catch (err) {
+      setActionError(err instanceof ApiError ? err.message : t.common.genericError);
+    }
+  }
+
   async function run(action: () => Promise<AdminOperator>) {
     setWorking(true);
     setActionError(null);
@@ -144,23 +174,6 @@ export default function OperatorReviewModal({
       setWorking(false);
     }
   }
-
-  const Field = ({
-    label,
-    value,
-  }: {
-    label: string;
-    value: string;
-  }) => (
-    <div>
-      <p className="font-label-sm text-label-sm text-on-surface-variant">
-        {label}
-      </p>
-      <p className="mt-0.5 font-body-md text-body-md text-on-surface">
-        {value || "—"}
-      </p>
-    </div>
-  );
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
@@ -312,6 +325,27 @@ export default function OperatorReviewModal({
                         </span>
                         {a.viewFile}
                       </a>
+                    )}
+
+                    {doc.status !== "APPROVED" && (
+                      <button
+                        type="button"
+                        onClick={() => reviewDocument(doc.id, true)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 px-3 py-1.5 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">check</span>
+                        {a.docApprove}
+                      </button>
+                    )}
+                    {doc.status !== "REJECTED" && (
+                      <button
+                        type="button"
+                        onClick={() => reviewDocument(doc.id, false)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 px-3 py-1.5 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:border-error hover:text-error"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">close</span>
+                        {a.docReject}
+                      </button>
                     )}
                   </li>
                 ))}
