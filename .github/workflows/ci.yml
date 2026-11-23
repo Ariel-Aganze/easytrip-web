@@ -1,0 +1,38 @@
+name: Web CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_API_URL: https://api.example.invalid/api/v1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      # TODO(phase 4.1): 29 existing React Compiler lint errors. Remove
+      # `continue-on-error` once they are fixed so lint blocks merges.
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Build (static export)
+        run: npm run build
