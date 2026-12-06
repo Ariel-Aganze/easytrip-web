@@ -37,7 +37,8 @@ jobs:
   # Full-stack browser tests: real backend (seed_demo) + this site + Playwright.
   # The backend is checked out from its public repo (main branch).
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright's browser install doesn't support ubuntu-latest (26.04) yet.
+    runs-on: ubuntu-24.04
     needs: build
     services:
       postgres:
