@@ -9,6 +9,7 @@ import UserMenu from "@/components/layout/UserMenu";
 
 const AGENT_NAV = [
   { key: "checkIn", href: "/agent/check-in", icon: "qr_code_scanner" },
+  { key: "trips", href: "/agent/trips", icon: "departure_board" },
   { key: "operators", href: "/agent/operators", icon: "store" },
 ] as const;
 

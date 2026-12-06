@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { fmtLocalDateTime } from "@/lib/time";
 import LoadMoreButton from "@/components/ui/LoadMoreButton";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
@@ -101,7 +102,7 @@ export default function OperatorBookingsPage() {
   const tripMeta = (tripId: string) => {
     const trip = trips.find((x) => x.id === tripId);
     if (!trip) return "—";
-    const when = new Date(trip.departure_datetime).toLocaleString(locale === "fr" ? "fr-FR" : "en-GB", {
+    const when = fmtLocalDateTime(trip.departure_local, locale, {
       day: "2-digit",
       month: "short",
       hour: "2-digit",

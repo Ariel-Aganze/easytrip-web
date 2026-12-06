@@ -23,6 +23,9 @@ export interface Booking {
   passengers: BookingPassenger[];
   trip_label: string; // e.g. "Goma → Kigali"
   departure_datetime: string;
+  /** Wall-clock time in the departure city, with its offset. Display this. */
+  departure_local: string;
+  timezone: string; // IANA zone of the departure city
   commission_amount: string;
   operator_amount: string;
   confirmed_at: string | null;

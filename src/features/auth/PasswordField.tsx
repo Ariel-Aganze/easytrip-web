@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import { inputClass } from "@/features/auth/fieldStyles";
+import { useI18n } from "@/i18n/I18nProvider";
 
 // A simple, honest strength hint: it reflects length + character variety only.
 // It never blocks submission — the backend's password validators are the source
 // of truth and their errors surface as the field error.
-function strength(value: string): { score: 0 | 1 | 2 | 3; label: string } {
+function strength(value: string, labels: readonly string[]): { score: 0 | 1 | 2 | 3; label: string } {
   let score = 0;
   if (value.length >= 8) score++;
   if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
   if (/\d/.test(value) || /[^A-Za-z0-9]/.test(value)) score++;
   const clamped = Math.min(score, 3) as 0 | 1 | 2 | 3;
-  const label = value.length === 0 ? "" : ["Too short", "Weak", "Fair", "Strong"][clamped];
+  const label = value.length === 0 ? "" : labels[clamped];
   return { score: clamped, label };
 }
 
@@ -37,8 +38,9 @@ export default function PasswordField({
   error?: string;
   showStrength?: boolean;
 }) {
+  const a = useI18n().t.auth;
   const [visible, setVisible] = useState(false);
-  const s = strength(value);
+  const s = strength(value, a.strength);
 
   return (
     <div>
@@ -60,7 +62,7 @@ export default function PasswordField({
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          aria-label={visible ? "Hide password" : "Show password"}
+          aria-label={visible ? a.hidePassword : a.showPassword}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant transition-colors hover:text-on-surface"
         >
           <span className="material-symbols-outlined text-[20px]">
@@ -81,7 +83,7 @@ export default function PasswordField({
           </div>
           <div className="mt-1 flex justify-between">
             <span className="font-label-sm text-label-sm text-on-surface-variant">{s.label}</span>
-            <span className="font-label-sm text-label-sm text-on-surface-variant">Minimum 8 characters</span>
+            <span className="font-label-sm text-label-sm text-on-surface-variant">{a.minChars}</span>
           </div>
         </div>
       )}

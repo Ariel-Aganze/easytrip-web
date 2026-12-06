@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
-import { fmtDateTime, fmtMoney } from "@/lib/format";
+import { fmtMoney } from "@/lib/format";
+import { fmtLocalDateTime, offsetLabel } from "@/lib/time";
 import { usePagedList } from "@/lib/usePagedList";
 import { inputClass } from "@/features/auth/fieldStyles";
 import { Alert, Chip, EmptyState, ErrorState, FormField, ListSkeleton, Modal, PageHeader, useErrorMessage } from "@/components/ui";
@@ -69,7 +70,7 @@ export default function AdminTripsPage() {
                       <Chip tone={tone(trip.status)}>{tr[`status${trip.status}`]}</Chip>
                     </div>
                     <p className="truncate font-body-sm text-body-sm text-on-surface-variant">
-                      {trip.operator_name} · {fmtDateTime(trip.departure_datetime, locale)} · {trip.vehicle_registration}
+                      {trip.operator_name} · {fmtLocalDateTime(trip.departure_local, locale)} ({offsetLabel(trip.departure_local)}) · {trip.vehicle_registration}
                       {trip.driver_name ? ` · ${tr.driver}: ${trip.driver_name}` : ""}
                     </p>
                     <p className="font-body-sm text-body-sm text-on-surface-variant">

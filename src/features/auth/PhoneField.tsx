@@ -1,6 +1,7 @@
 // 📄 src/features/auth/PhoneField.tsx   → REPLACE THE WHOLE FILE
 "use client";
 
+import { useI18n } from "@/i18n/I18nProvider";
 import { useState } from "react";
 
 const countries = [
@@ -30,6 +31,7 @@ export default function PhoneField({
   /** Called with the composed E.164 value, e.g. "+243991234567". */
   onChange: (value: string) => void;
 }) {
+  const countryCodeLabel = useI18n().t.auth.countryCode;
   const [dial, setDial] = useState<string>("+243");
   const [local, setLocal] = useState("");
 
@@ -46,7 +48,7 @@ export default function PhoneField({
       </label>
       <div className="flex items-stretch overflow-hidden rounded-xl border border-outline-variant/40 bg-surface focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
         <select
-          aria-label="Country code"
+          aria-label={countryCodeLabel}
           value={dial}
           onChange={(e: React.ChangeEvent<HTMLSelectElement>) => update(e.target.value, local)}
           className="border-0 border-r border-outline-variant/40 bg-surface-container-low px-3 text-[14px] text-on-surface focus:ring-0"

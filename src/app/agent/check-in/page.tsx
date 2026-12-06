@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { fmtLocalDateTime } from "@/lib/time";
 import { ApiError } from "@/lib/api-client";
 import { validateTicket } from "@/features/agent/api/agent.api";
 import type { CheckInResult } from "@/features/agent/types";
@@ -17,13 +18,6 @@ export default function AgentCheckInPage() {
   const [error, setError] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
 
-  const fmtDateTime = (iso: string) =>
-    new Date(iso).toLocaleString(locale === "fr" ? "fr-FR" : "en-GB", {
-      day: "2-digit",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
 
   async function check(value: string) {
     setSubmitting(true);
@@ -77,7 +71,7 @@ export default function AgentCheckInPage() {
             <Field label={c.passenger} value={result.ticket.passenger_name} />
             <Field label={c.seat} value={result.ticket.seat_number} />
             <Field label={c.route} value={`${result.ticket.origin} → ${result.ticket.destination}`} />
-            <Field label={c.departure} value={fmtDateTime(result.ticket.departure_datetime)} />
+            <Field label={c.departure} value={fmtLocalDateTime(result.ticket.departure_local, locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} />
             <Field label={c.ticket} value={result.ticket.ticket_number} />
             <Field label={c.operator} value={result.ticket.operator_name} />
           </div>

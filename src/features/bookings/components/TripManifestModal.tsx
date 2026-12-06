@@ -79,7 +79,7 @@ export default function TripManifestModal({
   const confirmed = bookings.filter((x) => x.status === "CONFIRMED").length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true">
       <button type="button" aria-label={b.close} onClick={onClose} className="absolute inset-0 bg-inverse-surface/40" />
       <div className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-xl sm:rounded-3xl md:p-8">
         <div className="flex items-start justify-between gap-3">

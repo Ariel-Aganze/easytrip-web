@@ -11,27 +11,18 @@ import AuthShowcase, { type ShowcaseFeature } from "@/features/auth/AuthShowcase
 import PhoneField from "@/features/auth/PhoneField";
 import PasswordField from "@/features/auth/PasswordField";
 import { homePathForRole } from "@/features/auth/homePath";
+import { useI18n } from "@/i18n/I18nProvider";
 
-const features: ShowcaseFeature[] = [
-  {
-    icon: "qr_code_2",
-    title: "Offline QR tickets",
-    desc: "Your ticket is a QR code that scans at the gate even without a signal.",
-  },
-  {
-    icon: "smartphone",
-    title: "Pay by Mobile Money",
-    desc: "Check out with M-Pesa, Airtel, MTN or Orange Money. Refunds follow each operator's policy.",
-  },
-  {
-    icon: "verified_user",
-    title: "Verified operators, real ratings",
-    desc: "Operators are checked before they can sell, and only travellers who rode a trip can rate it.",
-  },
-];
 
 export default function SignupPage() {
   const { register } = useAuth();
+  const { t } = useI18n();
+  const a = t.auth;
+  const features: ShowcaseFeature[] = [
+    { icon: "qr_code_2", title: a.signupFeature1Title, desc: a.signupFeature1Desc },
+    { icon: "smartphone", title: a.signupFeature2Title, desc: a.signupFeature2Desc },
+    { icon: "verified_user", title: a.signupFeature3Title, desc: a.signupFeature3Desc },
+  ];
   const router = useRouter();
 
   const [role, setRole] = useState<PublicRole>("CUSTOMER");
@@ -62,7 +53,7 @@ export default function SignupPage() {
         setError(err.message);
         setFieldErrors(err.fieldErrors);
       } else {
-        setError("Something went wrong. Please try again.");
+        setError(t.common.genericError);
       }
       setSubmitting(false);
     }
@@ -73,10 +64,10 @@ export default function SignupPage() {
       <div className="mx-auto w-full max-w-md">
         <div className="rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm">
           <h1 className="font-headline-md text-headline-md tracking-tight text-on-surface">
-            Create your account
+            {a.signupTitle}
           </h1>
           <p className="mt-1 font-body-md text-body-md text-on-surface-variant">
-            Book trips as a traveller, or list yours as an operator.
+            {a.signupSubtitle}
           </p>
 
           {error && (
@@ -88,12 +79,12 @@ export default function SignupPage() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {/* role toggle */}
             <div>
-              <label className="mb-2 block font-label-sm text-label-sm text-on-surface-variant">I want to</label>
+              <label className="mb-2 block font-label-sm text-label-sm text-on-surface-variant">{a.iWantTo}</label>
               <div className="flex gap-2">
                 {(
                   [
-                    { value: "CUSTOMER", label: "Book trips" },
-                    { value: "OPERATOR", label: "List my trips" },
+                    { value: "CUSTOMER", label: a.roleCustomer },
+                    { value: "OPERATOR", label: a.roleOperator },
                   ] as const
                 ).map((opt) => (
                   <button
@@ -115,7 +106,7 @@ export default function SignupPage() {
 
             <div>
               <label htmlFor="fullName" className="mb-1 block font-label-sm text-label-sm text-on-surface-variant">
-                {role === "OPERATOR" ? "Company or operator name" : "Full name"}
+                {role === "OPERATOR" ? a.companyName : a.fullName}
               </label>
               <input
                 id="fullName"
@@ -125,7 +116,7 @@ export default function SignupPage() {
                 autoComplete="name"
                 value={fullName}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFullName(e.target.value)}
-                placeholder={role === "OPERATOR" ? "ABC Transport Ltd" : "Your name"}
+                placeholder={role === "OPERATOR" ? "ABC Transport Ltd" : a.yourName}
                 className={inputClass}
               />
               {fieldErrors.full_name && (
@@ -135,14 +126,14 @@ export default function SignupPage() {
 
             <PhoneField
               id="phone"
-              label="Phone number"
+              label={a.phone}
               error={fieldErrors.phone_number}
               onChange={setPhone}
             />
 
             <div>
               <label htmlFor="email" className="mb-1 block font-label-sm text-label-sm text-on-surface-variant">
-                Email <span className="text-outline">(optional)</span>
+                {a.email} <span className="text-outline">{a.optional}</span>
               </label>
               <input
                 id="email"
@@ -161,23 +152,23 @@ export default function SignupPage() {
 
             <PasswordField
               id="password"
-              label="Password"
+              label={a.password}
               value={password}
               onChange={setPassword}
               autoComplete="new-password"
-              placeholder="Create a strong password"
+              placeholder={a.createPassword}
               error={fieldErrors.password}
               showStrength
             />
 
             <p className="font-body-sm text-body-sm text-on-surface-variant">
-              By creating an account, you agree to our{" "}
+              {a.agreePrefix}{" "}
               <Link href="/terms" className="text-primary hover:underline">
-                Terms of Service
+                {a.terms}
               </Link>{" "}
-              and{" "}
+              {a.and}{" "}
               <Link href="/privacy" className="text-primary hover:underline">
-                Privacy Policy
+                {a.privacy}
               </Link>
               .
             </p>
@@ -187,23 +178,23 @@ export default function SignupPage() {
               disabled={submitting}
               className="w-full rounded-full bg-primary py-3.5 font-title-lg text-[16px] text-on-primary shadow-md transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? "Creating account…" : "Create account"}
+              {submitting ? a.creating : a.createAccount}
             </button>
           </form>
 
           <p className="mt-6 text-center font-body-md text-body-md text-on-surface-variant">
-            Already have an account?{" "}
+            {a.haveAccount}{" "}
             <Link href="/login" className="font-medium text-primary hover:underline">
-              Log in
+              {a.login}
             </Link>
           </p>
         </div>
       </div>
 
       <AuthShowcase
-        eyebrow="Connecting East & Central Africa"
-        title="One account for the whole region"
-        subtitle="Search, book and pay for bus, minibus and taxi trips across DRC, Rwanda, Uganda and Kenya — and choose your seat before you travel."
+        eyebrow={a.signupEyebrow}
+        title={a.signupShowcaseTitle}
+        subtitle={a.signupShowcaseSubtitle}
         features={features}
       />
     </div>

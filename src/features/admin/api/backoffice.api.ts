@@ -93,6 +93,9 @@ export interface AdminTrip {
   driver_name: string | null;
   departure_datetime: string;
   arrival_datetime: string | null;
+  /** Wall-clock time in the departure city, with its offset. Display this. */
+  departure_local: string;
+  timezone: string; // IANA zone of the departure city
   price: string;
   currency: string;
   status: TripStatus;

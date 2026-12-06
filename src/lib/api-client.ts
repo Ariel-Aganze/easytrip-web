@@ -86,6 +86,15 @@ async function refreshAccessToken(): Promise<string | null> {
   return data.access;
 }
 
+/** The language chosen with the EN/FR toggle (same storage key as I18nProvider). */
+function currentLanguage(): "en" | "fr" {
+  try {
+    return typeof window !== "undefined" && window.localStorage.getItem("locale") === "fr" ? "fr" : "en";
+  } catch {
+    return "en";
+  }
+}
+
 // ---- request -------------------------------------------------------------
 interface RequestOptions {
   method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
@@ -103,7 +112,8 @@ export async function apiFetch<T>(path: string, opts: RequestOptions = {}): Prom
   const isForm = typeof FormData !== "undefined" && body instanceof FormData;
 
   const send = async (token: string | null): Promise<Response> => {
-    const headers: Record<string, string> = {};
+    // Backend messages (errors, validation) come back in the UI's language.
+    const headers: Record<string, string> = { "Accept-Language": currentLanguage() };
     if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
     if (auth && token) headers["Authorization"] = `Bearer ${token}`;
     return fetch(url, {

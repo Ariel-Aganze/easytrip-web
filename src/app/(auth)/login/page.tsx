@@ -11,22 +11,15 @@ import PasswordField from "@/features/auth/PasswordField";
 import { homePathForRole } from "@/features/auth/homePath";
 import { useI18n } from "@/i18n/I18nProvider";
 
-const features: ShowcaseFeature[] = [
-  {
-    icon: "wifi_off",
-    title: "Works offline",
-    desc: "Show your QR ticket at the boarding gate even without a signal.",
-  },
-  {
-    icon: "smartphone",
-    title: "Mobile Money",
-    desc: "Pay and get refunded with MTN, Airtel, M-Pesa or Orange Money.",
-  },
-];
 
 export default function LoginPage() {
   const { login } = useAuth();
   const { t } = useI18n();
+  const a = t.auth;
+  const features: ShowcaseFeature[] = [
+    { icon: "wifi_off", title: a.loginFeature1Title, desc: a.loginFeature1Desc },
+    { icon: "smartphone", title: a.loginFeature2Title, desc: a.loginFeature2Desc },
+  ];
   const router = useRouter();
 
   const [phone, setPhone] = useState("");
@@ -48,7 +41,7 @@ export default function LoginPage() {
         setError(err.message);
         setFieldErrors(err.fieldErrors);
       } else {
-        setError("Something went wrong. Please try again.");
+        setError(t.common.genericError);
       }
       setSubmitting(false);
     }
@@ -59,10 +52,10 @@ export default function LoginPage() {
       <div className="mx-auto w-full max-w-md">
         <div className="rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm">
           <h1 className="font-headline-md text-headline-md tracking-tight text-on-surface">
-            Log in to EASYTRIP
+            {a.loginTitle}
           </h1>
           <p className="mt-1 font-body-md text-body-md text-on-surface-variant">
-            Access your tickets and bookings across DRC, Rwanda, Uganda &amp; Kenya.
+            {a.loginSubtitle}
           </p>
 
           {error && (
@@ -74,13 +67,13 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <PhoneField
               id="phone"
-              label="Phone number"
+              label={a.phone}
               error={fieldErrors.phone_number}
               onChange={setPhone}
             />
             <PasswordField
               id="password"
-              label="Password"
+              label={a.password}
               value={password}
               onChange={setPassword}
               autoComplete="current-password"
@@ -98,23 +91,23 @@ export default function LoginPage() {
               disabled={submitting}
               className="w-full rounded-full bg-primary py-3.5 font-title-lg text-[16px] text-on-primary shadow-md transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? "Logging in…" : "Log in"}
+              {submitting ? a.loggingIn : a.login}
             </button>
           </form>
 
           <p className="mt-6 text-center font-body-md text-body-md text-on-surface-variant">
-            New to EASYTRIP?{" "}
+            {a.newHere}{" "}
             <Link href="/signup" className="font-medium text-primary hover:underline">
-              Create an account
+              {a.createAccountLink}
             </Link>
           </p>
         </div>
       </div>
 
       <AuthShowcase
-        eyebrow="Welcome back"
-        title="Your trips, across the Great Lakes region"
-        subtitle="Log in to see your tickets, saved details and bookings across DRC, Rwanda, Uganda and Kenya."
+        eyebrow={a.loginEyebrow}
+        title={a.loginShowcaseTitle}
+        subtitle={a.loginShowcaseSubtitle}
         features={features}
       />
     </div>

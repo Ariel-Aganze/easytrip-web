@@ -165,7 +165,7 @@ export default function SeatMapEditorModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true">
       <button type="button" aria-label={v.cancel} onClick={onClose} className="absolute inset-0 bg-inverse-surface/40" />
       <div className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-xl sm:rounded-3xl md:p-8">
         <div className="flex items-start justify-between gap-3">

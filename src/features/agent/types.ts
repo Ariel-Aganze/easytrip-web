@@ -1,4 +1,4 @@
-export type TicketStatus = "VALID" | "USED" | "CANCELLED";
+export type TicketStatus = "VALID" | "USED" | "CANCELLED" | "NO_SHOW";
 
 /** TicketSerializer (apps/ticketing). */
 export interface CheckInTicket {
@@ -8,6 +8,9 @@ export interface CheckInTicket {
   origin: string;
   destination: string;
   departure_datetime: string;
+  /** Wall-clock time in the departure city, with its offset. Display this. */
+  departure_local: string;
+  timezone: string; // IANA zone of the departure city
   operator_name: string;
   vehicle: string;
   passenger_name: string;
@@ -35,4 +38,21 @@ export interface AgentOperator {
   operator_type: "COMPANY" | "INDIVIDUAL";
   country: string;
   status: string;
+}
+/** GET /agent/trips/ row: a departure the agent boards, with boarding counts. */
+export interface AgentTrip {
+  id: string;
+  operator: string;
+  operator_name: string;
+  route_label: string;
+  vehicle_registration: string;
+  driver_name: string | null;
+  departure_datetime: string;
+  departure_local: string;
+  timezone: string;
+  status: "PUBLISHED" | "COMPLETED";
+  total_seats: number;
+  seats_booked: number;
+  tickets_total: number; // tickets not cancelled
+  tickets_boarded: number;
 }

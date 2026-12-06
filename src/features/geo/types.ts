@@ -17,4 +17,5 @@ export interface City {
   id: string;
   name: string;
   country: string; // ISO code
+  timezone: string; // IANA, e.g. Africa/Lubumbashi
 }

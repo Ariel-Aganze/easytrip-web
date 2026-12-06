@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { toWallInput, zonedToUtcISO } from "@/lib/time";
 import { ApiError } from "@/lib/api-client";
 import { inputClass } from "@/features/auth/fieldStyles";
 import { createTrip, updateTrip } from "@/features/trips/api/trips.api";
@@ -13,13 +14,6 @@ import type { Route } from "@/features/routing/types";
 import type { Vehicle } from "@/features/fleet/types";
 import type { City, Currency } from "@/features/geo/types";
 
-/** ISO timestamp -> value for <input type="datetime-local"> (browser local time). */
-function toLocalInput(iso: string | null | undefined): string {
-  if (!iso) return "";
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
 
 export default function TripFormModal({
   trip,
@@ -55,10 +49,14 @@ export default function TripFormModal({
   const [destination, setDestination] = useState("");
   const [vehicleId, setVehicleId] = useState(trip?.vehicle ?? "");
   const [driverId, setDriverId] = useState(trip?.driver ?? "");
-  const [departure, setDeparture] = useState(toLocalInput(trip?.departure_datetime));
-  const [arrival, setArrival] = useState(toLocalInput(trip?.arrival_datetime));
+  // Times are typed in the departure city's local time, whatever the browser's zone.
+  const [departure, setDeparture] = useState(toWallInput(trip?.departure_local));
+  const [arrival, setArrival] = useState(toWallInput(trip?.arrival_local));
   const [price, setPrice] = useState(trip?.price ?? "");
   const [currency, setCurrency] = useState(trip?.currency ?? "");
+  const zoneOfCity = (cityId: string) => cities.find((c) => c.id === cityId)?.timezone ?? "Africa/Lubumbashi";
+  const originZone = (rid: string) => zoneOfCity(routes.find((r) => r.id === rid)?.origin ?? origin);
+  const currentZone = routeMode === "new" ? zoneOfCity(origin) : originZone(routeId);
   const activeDrivers = drivers.filter((d) => d.status === "ACTIVE" || d.id === trip?.driver);
 
   const [error, setError] = useState<string | null>(null);
@@ -88,8 +86,8 @@ export default function TripFormModal({
         route,
         vehicle: vehicleId,
         driver: driverId || null,
-        departure_datetime: new Date(departure).toISOString(),
-        arrival_datetime: arrival ? new Date(arrival).toISOString() : undefined,
+        departure_datetime: zonedToUtcISO(departure, originZone(route)),
+        arrival_datetime: arrival ? zonedToUtcISO(arrival, originZone(route)) : undefined,
         price,
         currency,
       };
@@ -285,7 +283,10 @@ export default function TripFormModal({
                 {fieldErrors.driver && <p className="mt-1 font-body-sm text-body-sm text-error">{fieldErrors.driver}</p>}
               </div>
 
-              {/* departure + arrival */}
+              {/* departure + arrival, in the departure city's local time */}
+              <p className="-mb-2 font-body-sm text-body-sm text-on-surface-variant">
+                {tr.localTimeHint.replace("{zone}", currentZone.replace(/^Africa\//, "").replace(/_/g, " "))}
+              </p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="departure" className="mb-1 block font-label-sm text-label-sm text-on-surface-variant">

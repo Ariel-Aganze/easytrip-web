@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { fmtLocalDateTime, offsetLabel } from "@/lib/time";
 import { ApiError } from "@/lib/api-client";
 import { getMyOperator } from "@/features/operator/api/operators.api";
 import {
@@ -108,13 +109,6 @@ export default function OperatorTripsPage() {
           ? tr.statusCancelled
           : tr.statusCompleted;
 
-  const fmtDate = (iso: string) =>
-    new Date(iso).toLocaleString(locale === "fr" ? "fr-FR" : "en-GB", {
-      day: "2-digit",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
 
   async function runAction(id: string, action: (id: string) => Promise<Trip>) {
     setBusyId(id);
@@ -253,7 +247,7 @@ export default function OperatorTripsPage() {
                     </span>
                   </div>
                   <p className="mt-0.5 truncate font-body-sm text-body-sm text-on-surface-variant">
-                    {vehicleLabel(trip.vehicle)} · {fmtDate(trip.departure_datetime)}
+                    {vehicleLabel(trip.vehicle)} · {fmtLocalDateTime(trip.departure_local, locale)} ({offsetLabel(trip.departure_local)})
                     {trip.driver_name ? ` · ${tr.driverLabel}: ${trip.driver_name}` : ""}
                   </p>
                   <p className="mt-0.5 font-body-sm text-body-sm text-on-surface-variant">

@@ -76,7 +76,7 @@ export default function VehicleFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true">
       <button
         type="button"
         aria-label={v.cancel}

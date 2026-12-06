@@ -8,6 +8,10 @@ export interface Trip {
   driver_name: string | null;
   departure_datetime: string;
   arrival_datetime: string | null;
+  /** Wall-clock time in the departure city, with its offset. Display this. */
+  departure_local: string;
+  timezone: string; // IANA zone of the departure city
+  arrival_local: string | null;
   price: string;
   currency: string; // ISO code
   status: TripStatus;
